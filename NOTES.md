@@ -85,3 +85,7 @@ SoC MediaTek MT6835 (Dimensity 6300), camera HAL is HIDL Camera3.
   (~1.5 stops under). Images dim but usable. Daylight should be fine; at dusk consider 1/500 s or ISO cap 6400.
 - Aiming: phone held portrait put cars in the top third, 2/3 asphalt. Holding landscape gives landscape
   frames (JPEG orientation follows the device).
+
+## Wireless adb
+- Phone on `<home-ssid>` = <lan-address> (DHCP; reserve it on the router to keep it). `adb -d tcpip 5555` once over
+  USB, then `adb connect <lan-address>:5555`. Survives unplugging, not a phone reboot.
