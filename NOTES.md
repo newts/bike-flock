@@ -19,3 +19,25 @@ Generic Android-on-server setup lives in `~/android-dev/README.md`.
 - `sdkmanager` is deprecated → `android sdk install ...` (package names use `/`).
 - AGP 9 has built-in Kotlin; don't apply the kotlin-android plugin.
 - adb screencap is black when the phone screen is off/locked.
+
+## Camera probe results (Phase 1a, 2026-12-06), full report in `probe/camera-probe.txt`
+SoC MediaTek MT6835 (Dimensity 6300), camera HAL is HIDL Camera3.
+
+| id | listed? | facing | pixel array | focal | notes |
+|---|---|---|---|---|---|
+| 0 | yes | back | 4624x3472 (16 MP) | 5.43 mm f/1.9, ~25 mm eq | main IMX682, **binned only**; flash; FULL |
+| 1 | yes | front | 2304x1728 | 3.55 mm | fixed focus |
+| 2 | **no** | back | 5760x4312 (24.8 MP) | 5.43 mm f/1.8 | hidden; probably the 25 MP night-vision cam (physical size looks copied from cam 0) |
+| 3 | **no** | back | 1600x1200 | 2.24 mm, 106° FOV | hidden; the 2 MP macro, fixed focus |
+
+- **No 64 MP for apps.** Camera 0 has no MAXIMUM_RESOLUTION stream map, no ULTRA_HIGH_RESOLUTION_SENSOR,
+  no REMOSAIC. Largest output 4608x3456 JPEG/YUV ("high-res" list, 15 fps); 4096x3072 YUV at 20 fps.
+  → `CONTROL_ZOOM_RATIO = 2.0` is the only hope of extra detail; must compare 1x crop vs 2x.
+- **Manual exposure: yes** on all cameras (MANUAL_SENSOR, BURST_CAPTURE, FULL level on 0/1/2).
+  Exposure 1/10000 s .. 16 s, ISO 100..16000 (analog to 6400). 1/1000 s is fine.
+- Zoom ratio range 1.0–4.0. AF: continuous/auto/off on cam 0 and 2. No OIS, no EIS.
+- Focal length in px for distance estimates (cam 0, 4624 wide): ≈ 3398 px at 1x. Calibrate anyway.
+- Cameras 2 and 3 don't appear in `cameraIdList` but `getCameraCharacteristics("2")` works.
+  Whether they can be *opened* and streamed: pending a test shot with the phone unlocked.
+- Gotcha: with the screen off/locked, camera streaming fails with `Error starting camera streaming ops: -13`
+  (app-op denied) and the device closes. Test with the phone unlocked and the app in front.

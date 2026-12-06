@@ -1,0 +1,557 @@
+bike-flock camera probe
+time: 2026-12-06 10:58:34 -0500
+device: Ulefone Armor X31 Pro (GQ5015AH1), hw=mt6835
+soc: Mediatek MT6835
+android: 16 (API 36), build A900A68A7_WOTA.GQU.Ulefone.HB.FHJ.NUUCVKY8OMPTY5VFSZWD.20260728.V3.03
+
+cameraIdList: [0, 1]
+concurrent camera id sets: {}
+physical ids behind logical cameras: []
+unlisted ids that still return characteristics: [2, 3]
+
+=== camera 0 (listed) facing=BACK level=FULL
+capabilities: BACKWARD_COMPATIBLE, MANUAL_SENSOR, MANUAL_POST_PROCESSING, READ_SENSOR_SETTINGS, RAW, BURST_CAPTURE, CONSTRAINED_HIGH_SPEED_VIDEO, OFFLINE_PROCESSING
+  MANUAL_SENSOR=true  BURST_CAPTURE=true  RAW=true  ULTRA_HIGH_RES=false  REMOSAIC=false  LOGICAL_MULTI=false
+focal lengths mm: [5.43]  apertures: [1.9]
+sensor physical size: 7.39 x 5.55 mm (diag 9.24 mm)
+  35mm-equiv focal ≈ 25.4 mm, horizontal FOV ≈ 68.5°
+  focal length in px (full array width) ≈ 3398
+pixel array: 4624x3472 (16.1 MP)  active array: Rect(0, 0 - 4624, 3472)
+max-resolution pixel array: null (?)  active: null  binning factor: null
+sensor orientation: 90°
+exposure time range: 1/10000 s (100 µs) .. 16.00 s
+ISO range: [100, 16000]  max analog ISO: 6400
+max frame duration: 16.00 s
+AE fps ranges: [[10, 10], [15, 15], [15, 20], [20, 20], [24, 24], [5, 30], [30, 30]]
+AE compensation: [-20, 20] step 1/10
+CONTROL_ZOOM_RATIO_RANGE: [1.0, 4.0]
+max digital zoom (crop): 4.0
+AF modes: OFF, AUTO, MACRO, CONTINUOUS_VIDEO, CONTINUOUS_PICTURE
+min focus distance: 20.0 diopters  hyperfocal: 0.33333334  calibration: UNCALIBRATED
+OIS modes: [0]  video stab modes: [0]
+flash: true
+-- default stream map
+  JPEG largest: 3264x2448 (8.0 MP, 20.0 fps, stall 33 ms), 2560x1920 (4.9 MP, 30.0 fps, stall 33 ms), 2560x1440 (3.7 MP, 30.0 fps, stall 33 ms), 2560x1152 (2.9 MP, 30.0 fps, stall 33 ms)  [22 sizes]
+  JPEG HIGH-RES (slow, BURST-excluded): 4608x3456 (15.9 MP, 15.0 fps, stall 33 ms), 4096x3072 (12.6 MP, 15.0 fps, stall 33 ms), 4032x3024 (12.2 MP, 15.0 fps, stall 33 ms), 4608x2592 (11.9 MP, 15.0 fps, stall 33 ms), 3456x3456 (11.9 MP, 15.0 fps, stall 33 ms), 4608x2304 (10.6 MP, 15.0 fps, stall 33 ms), 4608x2064 (9.5 MP, 15.0 fps, stall 33 ms), 4096x2304 (9.4 MP, 15.0 fps, stall 33 ms)
+  YUV largest: 4096x3072 (12.6 MP, 20.0 fps, stall 0 ms), 4032x3024 (12.2 MP, 20.0 fps, stall 0 ms), 4096x2304 (9.4 MP, 20.0 fps, stall 0 ms), 3264x2448 (8.0 MP, 20.0 fps, stall 0 ms)  [35 sizes]
+  YUV HIGH-RES (slow, BURST-excluded): 4608x3456 (15.9 MP, 15.0 fps, stall 0 ms), 4608x2592 (11.9 MP, 15.0 fps, stall 0 ms), 3456x3456 (11.9 MP, 15.0 fps, stall 0 ms), 4608x2304 (10.6 MP, 15.0 fps, stall 0 ms), 4608x2064 (9.5 MP, 15.0 fps, stall 0 ms), 3840x2160 (8.3 MP, 10.0 fps, stall 0 ms)
+  RAW_SENSOR largest: 4624x3472 (16.1 MP, 30.0 fps, stall 33 ms)  [1 sizes]
+  PRIVATE largest: 4096x3072 (12.6 MP, 20.0 fps, stall 0 ms), 4032x3024 (12.2 MP, 20.0 fps, stall 0 ms), 4096x2304 (9.4 MP, 20.0 fps, stall 0 ms), 3264x2448 (8.0 MP, 20.0 fps, stall 0 ms)  [35 sizes]
+  PRIVATE HIGH-RES (slow, BURST-excluded): 4608x3456 (15.9 MP, 15.0 fps, stall 0 ms), 4608x2592 (11.9 MP, 15.0 fps, stall 0 ms), 3456x3456 (11.9 MP, 15.0 fps, stall 0 ms), 4608x2304 (10.6 MP, 15.0 fps, stall 0 ms), 4608x2064 (9.5 MP, 15.0 fps, stall 0 ms), 3840x2160 (8.3 MP, 10.0 fps, stall 0 ms)
+-- no MAXIMUM_RESOLUTION stream map
+camera extensions: none
+
+=== camera 1 (listed) facing=FRONT level=FULL
+capabilities: BACKWARD_COMPATIBLE, MANUAL_SENSOR, MANUAL_POST_PROCESSING, READ_SENSOR_SETTINGS, BURST_CAPTURE, OFFLINE_PROCESSING
+  MANUAL_SENSOR=true  BURST_CAPTURE=true  RAW=false  ULTRA_HIGH_RES=false  REMOSAIC=false  LOGICAL_MULTI=false
+focal lengths mm: [3.55]  apertures: [2.25]
+sensor physical size: 4.64 x 3.49 mm (diag 5.81 mm)
+  35mm-equiv focal ≈ 26.5 mm, horizontal FOV ≈ 66.3°
+  focal length in px (full array width) ≈ 1763
+pixel array: 2304x1728 (4.0 MP)  active array: Rect(0, 0 - 2304, 1728)
+max-resolution pixel array: null (?)  active: null  binning factor: null
+sensor orientation: 270°
+exposure time range: 1/10000 s (100 µs) .. 1/3 s (400000 µs)
+ISO range: [100, 16000]  max analog ISO: 1600
+max frame duration: 1/3 s (400000 µs)
+AE fps ranges: [[10, 10], [15, 15], [15, 20], [20, 20], [24, 24], [5, 30], [30, 30]]
+AE compensation: [-20, 20] step 1/10
+CONTROL_ZOOM_RATIO_RANGE: [1.0, 4.0]
+max digital zoom (crop): 4.0
+AF modes: OFF
+min focus distance: 0.0 diopters  hyperfocal: 0.0  calibration: UNCALIBRATED
+OIS modes: [0]  video stab modes: [0]
+flash: false
+-- default stream map
+  JPEG largest: 1920x1440 (2.8 MP, 30.0 fps, stall 33 ms), 1920x1088 (2.1 MP, 30.0 fps, stall 33 ms), 1920x1080 (2.1 MP, 30.0 fps, stall 33 ms), 1920x864 (1.7 MP, 30.0 fps, stall 33 ms)  [18 sizes]
+  JPEG HIGH-RES (slow, BURST-excluded): 4608x3456 (15.9 MP, 15.0 fps, stall 33 ms), 4160x3120 (13.0 MP, 15.0 fps, stall 33 ms), 4608x2592 (11.9 MP, 15.0 fps, stall 33 ms), 3456x3456 (11.9 MP, 15.0 fps, stall 33 ms), 4608x2304 (10.6 MP, 15.0 fps, stall 33 ms), 4608x2064 (9.5 MP, 15.0 fps, stall 33 ms), 3840x2160 (8.3 MP, 15.0 fps, stall 33 ms), 3264x2448 (8.0 MP, 15.0 fps, stall 33 ms), 4160x1872 (7.8 MP, 15.0 fps, stall 33 ms), 3456x1728 (6.0 MP, 15.0 fps, stall 33 ms), 3264x1456 (4.8 MP, 15.0 fps, stall 33 ms)
+  YUV largest: 1920x1440 (2.8 MP, 30.0 fps, stall 0 ms), 1920x1088 (2.1 MP, 30.0 fps, stall 0 ms), 1920x1080 (2.1 MP, 30.0 fps, stall 0 ms), 1920x864 (1.7 MP, 30.0 fps, stall 0 ms)  [28 sizes]
+  YUV HIGH-RES (slow, BURST-excluded): 4608x3456 (15.9 MP, 15.0 fps, stall 0 ms), 4160x3120 (13.0 MP, 15.0 fps, stall 0 ms), 4608x2592 (11.9 MP, 15.0 fps, stall 0 ms), 3456x3456 (11.9 MP, 15.0 fps, stall 0 ms), 4608x2304 (10.6 MP, 15.0 fps, stall 0 ms), 4608x2064 (9.5 MP, 15.0 fps, stall 0 ms), 3840x2160 (8.3 MP, 15.0 fps, stall 0 ms), 3264x2448 (8.0 MP, 15.0 fps, stall 0 ms), 4160x1872 (7.8 MP, 15.0 fps, stall 0 ms), 3456x1728 (6.0 MP, 15.0 fps, stall 0 ms), 3264x1456 (4.8 MP, 15.0 fps, stall 0 ms)
+  RAW_SENSOR largest: 4608x3456 (15.9 MP, 30.0 fps, stall 33 ms)  [1 sizes]
+  PRIVATE largest: 1920x1440 (2.8 MP, 30.0 fps, stall 0 ms), 1920x1088 (2.1 MP, 30.0 fps, stall 0 ms), 1920x1080 (2.1 MP, 30.0 fps, stall 0 ms), 1920x864 (1.7 MP, 30.0 fps, stall 0 ms)  [28 sizes]
+  PRIVATE HIGH-RES (slow, BURST-excluded): 4608x3456 (15.9 MP, 15.0 fps, stall 0 ms), 4160x3120 (13.0 MP, 15.0 fps, stall 0 ms), 4608x2592 (11.9 MP, 15.0 fps, stall 0 ms), 3456x3456 (11.9 MP, 15.0 fps, stall 0 ms), 4608x2304 (10.6 MP, 15.0 fps, stall 0 ms), 4608x2064 (9.5 MP, 15.0 fps, stall 0 ms), 3840x2160 (8.3 MP, 15.0 fps, stall 0 ms), 3264x2448 (8.0 MP, 15.0 fps, stall 0 ms), 4160x1872 (7.8 MP, 15.0 fps, stall 0 ms), 3456x1728 (6.0 MP, 15.0 fps, stall 0 ms), 3264x1456 (4.8 MP, 15.0 fps, stall 0 ms)
+-- no MAXIMUM_RESOLUTION stream map
+camera extensions: none
+
+=== camera 2 (UNLISTED) facing=BACK level=FULL
+capabilities: BACKWARD_COMPATIBLE, MANUAL_SENSOR, MANUAL_POST_PROCESSING, READ_SENSOR_SETTINGS, RAW, BURST_CAPTURE, CONSTRAINED_HIGH_SPEED_VIDEO, OFFLINE_PROCESSING
+  MANUAL_SENSOR=true  BURST_CAPTURE=true  RAW=true  ULTRA_HIGH_RES=false  REMOSAIC=false  LOGICAL_MULTI=false
+focal lengths mm: [5.43]  apertures: [1.8]
+sensor physical size: 7.39 x 5.55 mm (diag 9.24 mm)
+  35mm-equiv focal ≈ 25.4 mm, horizontal FOV ≈ 68.5°
+  focal length in px (full array width) ≈ 4232
+pixel array: 5760x4312 (24.8 MP)  active array: Rect(0, 0 - 5760, 4312)
+max-resolution pixel array: null (?)  active: null  binning factor: null
+sensor orientation: 90°
+exposure time range: 1/10000 s (100 µs) .. 16.00 s
+ISO range: [100, 16000]  max analog ISO: 6400
+max frame duration: 16.00 s
+AE fps ranges: [[10, 10], [15, 15], [15, 20], [20, 20], [24, 24], [5, 30], [30, 30]]
+AE compensation: [-20, 20] step 1/10
+CONTROL_ZOOM_RATIO_RANGE: [1.0, 4.0]
+max digital zoom (crop): 4.0
+AF modes: OFF, AUTO, MACRO, CONTINUOUS_VIDEO, CONTINUOUS_PICTURE
+min focus distance: 20.0 diopters  hyperfocal: 0.33333334  calibration: UNCALIBRATED
+OIS modes: [0]  video stab modes: [0]
+flash: false
+-- default stream map
+  JPEG largest: 3264x2448 (8.0 MP, 20.0 fps, stall 33 ms), 2560x1920 (4.9 MP, 30.0 fps, stall 33 ms), 2560x1440 (3.7 MP, 30.0 fps, stall 33 ms), 2560x1152 (2.9 MP, 30.0 fps, stall 33 ms)  [22 sizes]
+  JPEG HIGH-RES (slow, BURST-excluded): 5760x4320 (24.9 MP, 15.0 fps, stall 33 ms), 5632x3168 (17.8 MP, 15.0 fps, stall 33 ms), 4224x4224 (17.8 MP, 15.0 fps, stall 33 ms), 5632x2816 (15.9 MP, 15.0 fps, stall 33 ms), 5632x2528 (14.2 MP, 15.0 fps, stall 33 ms), 4096x3072 (12.6 MP, 15.0 fps, stall 33 ms), 4032x3024 (12.2 MP, 15.0 fps, stall 33 ms), 4000x3000 (12.0 MP, 15.0 fps, stall 33 ms), 4608x2064 (9.5 MP, 15.0 fps, stall 33 ms), 4096x2304 (9.4 MP, 15.0 fps, stall 33 ms), 3264x1456 (4.8 MP, 15.0 fps, stall 33 ms)
+  YUV largest: 4096x3072 (12.6 MP, 20.0 fps, stall 0 ms), 4032x3024 (12.2 MP, 20.0 fps, stall 0 ms), 4096x2304 (9.4 MP, 20.0 fps, stall 0 ms), 3840x2160 (8.3 MP, 60.0 fps, stall 0 ms)  [36 sizes]
+  YUV HIGH-RES (slow, BURST-excluded): 5760x4320 (24.9 MP, 15.0 fps, stall 0 ms), 5632x3168 (17.8 MP, 15.0 fps, stall 0 ms), 4224x4224 (17.8 MP, 15.0 fps, stall 0 ms), 5632x2816 (15.9 MP, 15.0 fps, stall 0 ms), 5632x2528 (14.2 MP, 15.0 fps, stall 0 ms), 4000x3000 (12.0 MP, 15.0 fps, stall 0 ms), 4608x2064 (9.5 MP, 15.0 fps, stall 0 ms), 3264x1456 (4.8 MP, 15.0 fps, stall 0 ms)
+  RAW_SENSOR largest: 5760x4312 (24.8 MP, ?, stall 0 ms)  [1 sizes]
+  PRIVATE largest: 4096x3072 (12.6 MP, 20.0 fps, stall 0 ms), 4032x3024 (12.2 MP, 20.0 fps, stall 0 ms), 4096x2304 (9.4 MP, 20.0 fps, stall 0 ms), 3840x2160 (8.3 MP, 60.0 fps, stall 0 ms)  [36 sizes]
+  PRIVATE HIGH-RES (slow, BURST-excluded): 5760x4320 (24.9 MP, 15.0 fps, stall 0 ms), 5632x3168 (17.8 MP, 15.0 fps, stall 0 ms), 4224x4224 (17.8 MP, 15.0 fps, stall 0 ms), 5632x2816 (15.9 MP, 15.0 fps, stall 0 ms), 5632x2528 (14.2 MP, 15.0 fps, stall 0 ms), 4000x3000 (12.0 MP, 15.0 fps, stall 0 ms), 4608x2064 (9.5 MP, 15.0 fps, stall 0 ms), 3264x1456 (4.8 MP, 15.0 fps, stall 0 ms)
+-- no MAXIMUM_RESOLUTION stream map
+camera extensions: none
+
+=== camera 3 (UNLISTED) facing=BACK level=LIMITED
+capabilities: BACKWARD_COMPATIBLE, MANUAL_SENSOR, MANUAL_POST_PROCESSING, READ_SENSOR_SETTINGS, RAW, BURST_CAPTURE, CONSTRAINED_HIGH_SPEED_VIDEO, OFFLINE_PROCESSING
+  MANUAL_SENSOR=true  BURST_CAPTURE=true  RAW=true  ULTRA_HIGH_RES=false  REMOSAIC=false  LOGICAL_MULTI=false
+focal lengths mm: [2.24]  apertures: [2.2]
+sensor physical size: 5.98 x 4.49 mm (diag 7.48 mm)
+  35mm-equiv focal ≈ 13.0 mm, horizontal FOV ≈ 106.3°
+  focal length in px (full array width) ≈ 599
+pixel array: 1600x1200 (1.9 MP)  active array: Rect(0, 0 - 1600, 1200)
+max-resolution pixel array: null (?)  active: null  binning factor: null
+sensor orientation: 90°
+exposure time range: 1/10000 s (100 µs) .. 1/10 s (100000 µs)
+ISO range: [100, 1600]  max analog ISO: 1600
+max frame duration: 1/10 s (100000 µs)
+AE fps ranges: [[10, 10], [15, 15], [15, 20], [20, 20], [10, 30], [30, 30]]
+AE compensation: [-20, 20] step 1/10
+CONTROL_ZOOM_RATIO_RANGE: [1.0, 4.0]
+max digital zoom (crop): 4.0
+AF modes: OFF
+min focus distance: 0.0 diopters  hyperfocal: 0.0  calibration: UNCALIBRATED
+OIS modes: [0]  video stab modes: [0]
+flash: false
+-- default stream map
+  JPEG largest: 1440x1088 (1.6 MP, 30.0 fps, stall 33 ms), 1280x960 (1.2 MP, 30.0 fps, stall 33 ms), 1600x720 (1.2 MP, 30.0 fps, stall 33 ms), 1560x720 (1.1 MP, 30.0 fps, stall 33 ms)  [14 sizes]
+  JPEG HIGH-RES (slow, BURST-excluded): 1600x1200 (1.9 MP, 15.0 fps, stall 33 ms), 1200x1200 (1.4 MP, 15.0 fps, stall 33 ms)
+  YUV largest: 1440x1088 (1.6 MP, 30.0 fps, stall 0 ms), 1440x1080 (1.6 MP, 30.0 fps, stall 0 ms), 1280x960 (1.2 MP, 30.0 fps, stall 0 ms), 1600x720 (1.2 MP, 30.0 fps, stall 0 ms)  [24 sizes]
+  YUV HIGH-RES (slow, BURST-excluded): 1600x1200 (1.9 MP, 10.0 fps, stall 0 ms), 1200x1200 (1.4 MP, 10.0 fps, stall 0 ms)
+  RAW_SENSOR largest: 1600x1200 (1.9 MP, 30.0 fps, stall 33 ms)  [1 sizes]
+  PRIVATE largest: 1440x1088 (1.6 MP, 30.0 fps, stall 0 ms), 1440x1080 (1.6 MP, 30.0 fps, stall 0 ms), 1280x960 (1.2 MP, 30.0 fps, stall 0 ms), 1600x720 (1.2 MP, 30.0 fps, stall 0 ms)  [24 sizes]
+  PRIVATE HIGH-RES (slow, BURST-excluded): 1600x1200 (1.9 MP, 10.0 fps, stall 0 ms), 1200x1200 (1.4 MP, 10.0 fps, stall 0 ms)
+-- no MAXIMUM_RESOLUTION stream map
+camera extensions: none
+
+################ RAW KEY DUMP ################
+=== camera 0: all 104 keys
+  android.colorCorrection.availableAberrationModes = [0]
+  android.colorCorrection.availableModes = [0, 1, 2]
+  android.control.aeAvailableAntibandingModes = [0, 1, 2, 3]
+  android.control.aeAvailableModes = [0, 1, 2, 3]
+  android.control.aeAvailablePriorityModes = [0]
+  android.control.aeAvailableTargetFpsRanges = [[10, 10], [15, 15], [15, 20], [20, 20], [24, 24], [5, 30], [30, 30]]
+  android.control.aeCompensationRange = [-20, 20]
+  android.control.aeCompensationStep = 1/10
+  android.control.aeLockAvailable = true
+  android.control.afAvailableModes = [0, 1, 2, 3, 4]
+  android.control.availableEffects = [0]
+  android.control.availableModes = [0, 1, 2, 3]
+  android.control.availableSceneModes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18]
+  android.control.availableVideoStabilizationModes = [0]
+  android.control.awbAvailableModes = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  android.control.awbLockAvailable = true
+  android.control.maxRegionsAe = 1
+  android.control.maxRegionsAf = 1
+  android.control.maxRegionsAwb = 0
+  android.control.postRawSensitivityBoostRange = [100, 100]
+  android.control.zoomRatioRange = [1.0, 4.0]
+  android.edge.availableEdgeModes = [0, 1, 2]
+  android.flash.info.available = true
+  android.hotPixel.availableHotPixelModes = [0, 1, 2]
+  android.info.supportedHardwareLevel = 1
+  android.jpeg.availableThumbnailSizes = [0x0, 160x96, 192x108, 192x144]
+  android.lens.facing = 1
+  android.lens.info.availableApertures = [1.9]
+  android.lens.info.availableFilterDensities = [0.0]
+  android.lens.info.availableFocalLengths = [5.43]
+  android.lens.info.availableOpticalStabilization = [0]
+  android.lens.info.focusDistanceCalibration = 0
+  android.lens.info.hyperfocalDistance = 0.33333334
+  android.lens.info.minimumFocusDistance = 20.0
+  android.noiseReduction.availableNoiseReductionModes = [0, 1, 2, 3]
+  android.request.availableCapabilities = [0, 1, 2, 5, 3, 6, 9, 15]
+  android.request.maxNumInputStreams = 0
+  android.request.maxNumOutputProc = 3
+  android.request.maxNumOutputProcStalling = 1
+  android.request.maxNumOutputRaw = 1
+  android.request.partialResultCount = 10
+  android.request.pipelineMaxDepth = 8
+  android.scaler.availableMaxDigitalZoom = 4.0
+  android.scaler.croppingType = 0
+  android.scaler.mandatoryStreamCombinations = [android.hardware.camera2.params.MandatoryStreamCombination@46c154a7, android.hardware.camera2.params.MandatoryStreamCombination@e7a50823, android.hardware.camera2.params.MandatoryStreamCombination@b1aa3216, android.hardware.camera2.params.MandatoryStreamCombination@c7d87285, android.hardware.camera2.params.MandatoryStreamCombination@2397ee18, android.hardware.camera2.params.MandatoryStreamCombination@6f659dc9, android.hardware.camera2.params.MandatoryStreamCombination@cb2d6b67, android.hardware.camera2.params.MandatoryStreamCombination@fa3a32b9, android.hardware.camera2.params.MandatoryStreamCombination@4f49ea72, android.hardware.camera2.params.MandatoryStreamCombination@7fb5b583, android.hardware.camera2.params.MandatoryStreamCombination@e6d453, android.hardware.camera2.params.MandatoryStreamCombination@82a3520f, android.hardware.camera2.params.MandatoryStreamCombination@e7011752, android.hardware.camera2.params.MandatoryStreamCombination@3b1b4b10, android.hardware.camera2.params.MandatoryStreamCombination@93ce2055, android.hardware.camera2.params.MandatoryStreamCombination@3707776c, android.hardware.camera2.params.MandatoryStreamCombination@964cef82, android.hardware.camera2.params.MandatoryStreamCombination@216d47eb, android.hardware.camera2.params.MandatoryStreamCombination@e56410d2, android.hardware.camera2.params.MandatoryStreamCombination@68c1cf97, android.hardware.camera2.params.MandatoryStreamCombination@4e75a0b4, android.hardware.camera2.params.MandatoryStreamCombination@418c8a63, android.hardware.camera2.params.MandatoryStreamCombination@59033e7d, android.hardware.camera2.params.MandatoryStreamCombination@91d0a5c4, android.hardware.camera2.params.MandatoryStreamCombination@4b91ee70, android.hardware.camera2.params.MandatoryStreamCombination@333777f1, android.hardware.camera2.params.MandatoryStreamCombination@6e1da746, android.hardware.camera2.params.MandatoryStreamCombination@349c456f, android.hardware.camera2.params.MandatoryStreamCombination@eca7a8e7, android.hardware.camera2.params.MandatoryStreamCombination@453d1b55, android.hardware.camera2.params.MandatoryStreamCombination@c57e0681]
+  android.scaler.streamConfigurationMap = <StreamConfigurationMap, see summary>
+  android.sensor.availableTestPatternModes = [0]
+  android.sensor.blackLevelPattern = BlackLevelPattern([64, 64], [64, 64])
+  android.sensor.calibrationTransform1 = ColorSpaceTransform([65536/65536, 0/65536, 0/65536], [0/65536, 65536/65536, 0/65536], [0/65536, 0/65536, 65536/65536])
+  android.sensor.calibrationTransform2 = ColorSpaceTransform([65536/65536, 0/65536, 0/65536], [0/65536, 65536/65536, 0/65536], [0/65536, 0/65536, 65536/65536])
+  android.sensor.colorTransform1 = ColorSpaceTransform([43699/65536, -10413/65536, -5619/65536], [-37614/65536, 91081/65536, 9373/65536], [-9036/65536, 17377/65536, 39559/65536])
+  android.sensor.colorTransform2 = ColorSpaceTransform([100366/65536, -30776/65536, -14094/65536], [-31210/65536, 94721/65536, 439/65536], [-4702/65536, 15645/65536, 15267/65536])
+  android.sensor.forwardMatrix1 = ColorSpaceTransform([44115/65536, 12782/65536, 6293/65536], [18100/65536, 53622/65536, -6187/65536], [1419/65536, -15234/65536, 67896/65536])
+  android.sensor.forwardMatrix2 = ColorSpaceTransform([37650/65536, 12059/65536, 13481/65536], [12702/65536, 48849/65536, 3984/65536], [-950/65536, -34648/65536, 89680/65536])
+  android.sensor.info.activeArraySize = Rect(0, 0 - 4624, 3472)
+  android.sensor.info.colorFilterArrangement = 0
+  android.sensor.info.exposureTimeRange = [100000, 16000000000]
+  android.sensor.info.maxFrameDuration = 16000000000
+  android.sensor.info.physicalSize = 7.39x5.55
+  android.sensor.info.pixelArraySize = 4624x3472
+  android.sensor.info.preCorrectionActiveArraySize = Rect(0, 0 - 4624, 3472)
+  android.sensor.info.sensitivityRange = [100, 16000]
+  android.sensor.info.timestampSource = 0
+  android.sensor.info.whiteLevel = 1023
+  android.sensor.maxAnalogSensitivity = 6400
+  android.sensor.orientation = 90
+  android.sensor.referenceIlluminant1 = 21
+  android.sensor.referenceIlluminant2 = 17
+  android.shading.availableModes = [0, 1, 2]
+  android.statistics.info.availableFaceDetectModes = [0, 1]
+  android.statistics.info.availableHotPixelMapModes = [false]
+  android.statistics.info.availableLensShadingMapModes = [0, 1]
+  android.statistics.info.maxFaceCount = 15
+  android.sync.maxLatency = 0
+  android.tonemap.availableToneMapModes = [0, 1, 2]
+  android.tonemap.maxCurvePoints = 101
+  com.mediatek.aovservicefeature.availableAovImageSize = [640, 480, 320, 240]
+  com.mediatek.aovservicefeature.availableAovModes = [0, 1]
+  com.mediatek.aovservicefeature.availablePipelineConfig = [0, 1]
+  com.mediatek.bgservicefeature.availableprereleasemodes = [1]
+  com.mediatek.control.capture.available.zsl.modes = [0, 1]
+  com.mediatek.control.capture.availablepostviewmodes = [0, 1]
+  com.mediatek.control.capture.default.zsl.mode = [0]
+  com.mediatek.control.capture.early.notification.support = [0, 1]
+  com.mediatek.control.capture.ispMetaSizeForRaw = [2560, 1920]
+  com.mediatek.control.capture.ispMetaSizeForYuv = [1440, 1080]
+  com.mediatek.cshotfeature.availableCShotModes = [0, 1]
+  com.mediatek.facefeature.availableforceface3a = [0, 1]
+  com.mediatek.flashfeature.calibration.available = [1]
+  com.mediatek.flashfeature.customization.available = [1]
+  com.mediatek.hdrfeature.availableHdrModesPhoto = [0, 1]
+  com.mediatek.hdrfeature.availableHdrModesVideo = [0]
+  com.mediatek.hdrfeature.availableMStreamHdrModes = [0]
+  com.mediatek.hdrfeature.availableStaggerHdrModes = [0]
+  com.mediatek.mfnrfeature.availableaismodes = [0]
+  com.mediatek.mfnrfeature.availablemfbmodes = [0]
+  com.mediatek.multicamfeature.availableMultiCamFeatureSensorManualUpdated = [983040, 983050, 983046, 983042, 983051, 983058, 917518, 524293, 65559, 65564]
+  com.mediatek.nrfeature.available3dnrmodes = [0, 1]
+  com.mediatek.streamingfeature.availableHfpsEISMaxResolutions = [3840, 2160, 60]
+  com.mediatek.streamingfeature.availableHfpsMaxResolutions = [1920, 1080, 60]
+  com.mediatek.streamingfeature.availableHfpsModes = [0, 1]
+  com.mediatek.streamingfeature.availableRecordStates = [0, 1]
+  com.mediatek.streamingfeature.cropOuterLinesEnable = [0]
+  com.mediatek.trackingaffeature.trackingafAvailableModes = [0]
+
+=== camera 1: all 100 keys
+  android.colorCorrection.availableAberrationModes = [0]
+  android.colorCorrection.availableModes = [0, 1, 2]
+  android.control.aeAvailableAntibandingModes = [0, 1, 2, 3]
+  android.control.aeAvailableModes = [0, 1, 5]
+  android.control.aeAvailablePriorityModes = [0]
+  android.control.aeAvailableTargetFpsRanges = [[10, 10], [15, 15], [15, 20], [20, 20], [24, 24], [5, 30], [30, 30]]
+  android.control.aeCompensationRange = [-20, 20]
+  android.control.aeCompensationStep = 1/10
+  android.control.aeLockAvailable = true
+  android.control.afAvailableModes = [0]
+  android.control.availableEffects = [0]
+  android.control.availableModes = [0, 1, 2, 3]
+  android.control.availableSceneModes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18]
+  android.control.availableVideoStabilizationModes = [0]
+  android.control.awbAvailableModes = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  android.control.awbLockAvailable = true
+  android.control.maxRegionsAe = 1
+  android.control.maxRegionsAf = 0
+  android.control.maxRegionsAwb = 0
+  android.control.zoomRatioRange = [1.0, 4.0]
+  android.edge.availableEdgeModes = [0, 1, 2]
+  android.flash.info.available = false
+  android.hotPixel.availableHotPixelModes = [0, 1, 2]
+  android.info.supportedHardwareLevel = 1
+  android.jpeg.availableThumbnailSizes = [0x0, 160x96, 192x108, 192x144]
+  android.lens.facing = 0
+  android.lens.info.availableApertures = [2.25]
+  android.lens.info.availableFilterDensities = [0.0]
+  android.lens.info.availableFocalLengths = [3.55]
+  android.lens.info.availableOpticalStabilization = [0]
+  android.lens.info.focusDistanceCalibration = 0
+  android.lens.info.hyperfocalDistance = 0.0
+  android.lens.info.minimumFocusDistance = 0.0
+  android.noiseReduction.availableNoiseReductionModes = [0, 1, 2, 3]
+  android.request.availableCapabilities = [0, 1, 2, 5, 6, 15]
+  android.request.maxNumInputStreams = 0
+  android.request.maxNumOutputProc = 3
+  android.request.maxNumOutputProcStalling = 1
+  android.request.maxNumOutputRaw = 1
+  android.request.partialResultCount = 10
+  android.request.pipelineMaxDepth = 8
+  android.scaler.availableMaxDigitalZoom = 4.0
+  android.scaler.croppingType = 0
+  android.scaler.mandatoryStreamCombinations = [android.hardware.camera2.params.MandatoryStreamCombination@4e707f27, android.hardware.camera2.params.MandatoryStreamCombination@583996a2, android.hardware.camera2.params.MandatoryStreamCombination@98db1996, android.hardware.camera2.params.MandatoryStreamCombination@af4bf81a, android.hardware.camera2.params.MandatoryStreamCombination@9be46487, android.hardware.camera2.params.MandatoryStreamCombination@6f659dc9, android.hardware.camera2.params.MandatoryStreamCombination@cb2d6b67, android.hardware.camera2.params.MandatoryStreamCombination@25c9bb38, android.hardware.camera2.params.MandatoryStreamCombination@4f49ea72, android.hardware.camera2.params.MandatoryStreamCombination@7fb5b583, android.hardware.camera2.params.MandatoryStreamCombination@e6d453, android.hardware.camera2.params.MandatoryStreamCombination@82a3520f, android.hardware.camera2.params.MandatoryStreamCombination@e7011752, android.hardware.camera2.params.MandatoryStreamCombination@d0a8c291, android.hardware.camera2.params.MandatoryStreamCombination@8a5f3dd5, android.hardware.camera2.params.MandatoryStreamCombination@4df66aec, android.hardware.camera2.params.MandatoryStreamCombination@bd5df202, android.hardware.camera2.params.MandatoryStreamCombination@374837eb, android.hardware.camera2.params.MandatoryStreamCombination@e30960d2, android.hardware.camera2.params.MandatoryStreamCombination@46e4bf97, android.hardware.camera2.params.MandatoryStreamCombination@a6c62935, android.hardware.camera2.params.MandatoryStreamCombination@2a9d96e3, android.hardware.camera2.params.MandatoryStreamCombination@403222fd]
+  android.scaler.streamConfigurationMap = <StreamConfigurationMap, see summary>
+  android.sensor.availableTestPatternModes = [0]
+  android.sensor.blackLevelPattern = BlackLevelPattern([64, 64], [64, 64])
+  android.sensor.calibrationTransform1 = ColorSpaceTransform([65536/65536, 0/65536, 0/65536], [0/65536, 65536/65536, 0/65536], [0/65536, 0/65536, 65536/65536])
+  android.sensor.calibrationTransform2 = ColorSpaceTransform([65536/65536, 0/65536, 0/65536], [0/65536, 65536/65536, 0/65536], [0/65536, 0/65536, 65536/65536])
+  android.sensor.colorTransform1 = ColorSpaceTransform([43699/65536, -10413/65536, -5619/65536], [-37614/65536, 91081/65536, 9373/65536], [-9036/65536, 17377/65536, 39559/65536])
+  android.sensor.colorTransform2 = ColorSpaceTransform([100366/65536, -30776/65536, -14094/65536], [-31210/65536, 94721/65536, 439/65536], [-4702/65536, 15645/65536, 15267/65536])
+  android.sensor.forwardMatrix1 = ColorSpaceTransform([44115/65536, 12782/65536, 6293/65536], [18100/65536, 53622/65536, -6187/65536], [1419/65536, -15234/65536, 67896/65536])
+  android.sensor.forwardMatrix2 = ColorSpaceTransform([37650/65536, 12059/65536, 13481/65536], [12702/65536, 48849/65536, 3984/65536], [-950/65536, -34648/65536, 89680/65536])
+  android.sensor.info.activeArraySize = Rect(0, 0 - 2304, 1728)
+  android.sensor.info.colorFilterArrangement = 1
+  android.sensor.info.exposureTimeRange = [100000, 400000000]
+  android.sensor.info.maxFrameDuration = 400000000
+  android.sensor.info.physicalSize = 4.64x3.49
+  android.sensor.info.pixelArraySize = 2304x1728
+  android.sensor.info.preCorrectionActiveArraySize = Rect(0, 0 - 2304, 1728)
+  android.sensor.info.sensitivityRange = [100, 16000]
+  android.sensor.info.timestampSource = 0
+  android.sensor.info.whiteLevel = 1023
+  android.sensor.maxAnalogSensitivity = 1600
+  android.sensor.orientation = 270
+  android.sensor.referenceIlluminant1 = 21
+  android.sensor.referenceIlluminant2 = 17
+  android.shading.availableModes = [0, 1, 2]
+  android.statistics.info.availableFaceDetectModes = [0, 1]
+  android.statistics.info.availableHotPixelMapModes = [false]
+  android.statistics.info.availableLensShadingMapModes = [0]
+  android.statistics.info.maxFaceCount = 15
+  android.sync.maxLatency = 0
+  android.tonemap.availableToneMapModes = [0, 1, 2]
+  android.tonemap.maxCurvePoints = 101
+  com.mediatek.aovservicefeature.availableAovImageSize = [640, 480, 320, 240]
+  com.mediatek.aovservicefeature.availableAovModes = [0, 1]
+  com.mediatek.aovservicefeature.availablePipelineConfig = [0, 1]
+  com.mediatek.bgservicefeature.availableprereleasemodes = [0, 1]
+  com.mediatek.control.capture.available.zsl.modes = [0, 1]
+  com.mediatek.control.capture.availablepostviewmodes = [0, 1]
+  com.mediatek.control.capture.default.zsl.mode = [0]
+  com.mediatek.control.capture.early.notification.support = [0, 1]
+  com.mediatek.control.capture.ispMetaSizeForRaw = [2560, 1920]
+  com.mediatek.control.capture.ispMetaSizeForYuv = [1440, 1080]
+  com.mediatek.cshotfeature.availableCShotModes = [0]
+  com.mediatek.facefeature.availableforceface3a = [0, 1]
+  com.mediatek.flashfeature.calibration.available = [0]
+  com.mediatek.flashfeature.customization.available = [1]
+  com.mediatek.hdrfeature.availableHdrModesPhoto = [0, 1]
+  com.mediatek.hdrfeature.availableHdrModesVideo = [0]
+  com.mediatek.hdrfeature.availableMStreamHdrModes = [0]
+  com.mediatek.hdrfeature.availableStaggerHdrModes = [0]
+  com.mediatek.mfnrfeature.availableaismodes = [0]
+  com.mediatek.mfnrfeature.availablemfbmodes = [0]
+  com.mediatek.multicamfeature.availableMultiCamFeatureSensorManualUpdated = [983040, 983050, 983046, 983042, 983051, 983058, 917518, 524293, 65559, 65564]
+  com.mediatek.nrfeature.available3dnrmodes = [0, 1]
+  com.mediatek.streamingfeature.availableRecordStates = [0, 1]
+  com.mediatek.streamingfeature.cropOuterLinesEnable = [0]
+  com.mediatek.trackingaffeature.trackingafAvailableModes = [0]
+
+=== camera 2: all 103 keys
+  android.colorCorrection.availableAberrationModes = [0]
+  android.control.aeAvailableAntibandingModes = [0, 1, 2, 3]
+  android.control.aeAvailableModes = [0, 1, 2, 3]
+  android.control.aeAvailablePriorityModes = [0]
+  android.control.aeAvailableTargetFpsRanges = [[10, 10], [15, 15], [15, 20], [20, 20], [24, 24], [5, 30], [30, 30]]
+  android.control.aeCompensationRange = [-20, 20]
+  android.control.aeCompensationStep = 1/10
+  android.control.aeLockAvailable = true
+  android.control.afAvailableModes = [0, 1, 2, 3, 4]
+  android.control.availableEffects = [0]
+  android.control.availableModes = [0, 1, 2, 3]
+  android.control.availableSceneModes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18]
+  android.control.availableVideoStabilizationModes = [0]
+  android.control.awbAvailableModes = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  android.control.awbLockAvailable = true
+  android.control.maxRegionsAe = 1
+  android.control.maxRegionsAf = 1
+  android.control.maxRegionsAwb = 0
+  android.control.postRawSensitivityBoostRange = [100, 100]
+  android.control.zoomRatioRange = [1.0, 4.0]
+  android.edge.availableEdgeModes = [0, 1, 2]
+  android.flash.info.available = false
+  android.hotPixel.availableHotPixelModes = [0, 1, 2]
+  android.info.supportedHardwareLevel = 1
+  android.jpeg.availableThumbnailSizes = [0x0, 160x96, 192x108, 192x144]
+  android.lens.facing = 1
+  android.lens.info.availableApertures = [1.8]
+  android.lens.info.availableFilterDensities = [0.0]
+  android.lens.info.availableFocalLengths = [5.43]
+  android.lens.info.availableOpticalStabilization = [0]
+  android.lens.info.focusDistanceCalibration = 0
+  android.lens.info.hyperfocalDistance = 0.33333334
+  android.lens.info.minimumFocusDistance = 20.0
+  android.noiseReduction.availableNoiseReductionModes = [0, 1, 2, 3]
+  android.request.availableCapabilities = [0, 1, 2, 5, 3, 6, 9, 15]
+  android.request.maxNumInputStreams = 0
+  android.request.maxNumOutputProc = 3
+  android.request.maxNumOutputProcStalling = 1
+  android.request.maxNumOutputRaw = 1
+  android.request.partialResultCount = 10
+  android.request.pipelineMaxDepth = 8
+  android.scaler.availableMaxDigitalZoom = 4.0
+  android.scaler.croppingType = 0
+  android.scaler.mandatoryStreamCombinations = [android.hardware.camera2.params.MandatoryStreamCombination@50fd512d, android.hardware.camera2.params.MandatoryStreamCombination@e7a50823, android.hardware.camera2.params.MandatoryStreamCombination@3c56379c, android.hardware.camera2.params.MandatoryStreamCombination@c7d87285, android.hardware.camera2.params.MandatoryStreamCombination@2397ee18, android.hardware.camera2.params.MandatoryStreamCombination@6f659dc9, android.hardware.camera2.params.MandatoryStreamCombination@cb2d6b67, android.hardware.camera2.params.MandatoryStreamCombination@fa3a32b9, android.hardware.camera2.params.MandatoryStreamCombination@4f49ea72, android.hardware.camera2.params.MandatoryStreamCombination@7fb5b583, android.hardware.camera2.params.MandatoryStreamCombination@e6d453, android.hardware.camera2.params.MandatoryStreamCombination@82a3520f, android.hardware.camera2.params.MandatoryStreamCombination@e7011752, android.hardware.camera2.params.MandatoryStreamCombination@3b1b4b10, android.hardware.camera2.params.MandatoryStreamCombination@e5ea1fd3, android.hardware.camera2.params.MandatoryStreamCombination@a98348ea, android.hardware.camera2.params.MandatoryStreamCombination@18d0d004, android.hardware.camera2.params.MandatoryStreamCombination@e6edf72b, android.hardware.camera2.params.MandatoryStreamCombination@aa7ca012, android.hardware.camera2.params.MandatoryStreamCombination@d7417f57, android.hardware.camera2.params.MandatoryStreamCombination@4e75a0b4, android.hardware.camera2.params.MandatoryStreamCombination@cf00b4e5, android.hardware.camera2.params.MandatoryStreamCombination@e48700fb, android.hardware.camera2.params.MandatoryStreamCombination@9da40a41, android.hardware.camera2.params.MandatoryStreamCombination@56624bf7, android.hardware.camera2.params.MandatoryStreamCombination@3fe4d276, android.hardware.camera2.params.MandatoryStreamCombination@1251c2c3, android.hardware.camera2.params.MandatoryStreamCombination@38c820ea, android.hardware.camera2.params.MandatoryStreamCombination@e8ebcd62, android.hardware.camera2.params.MandatoryStreamCombination@59e17fd6, android.hardware.camera2.params.MandatoryStreamCombination@c9ca6202]
+  android.scaler.streamConfigurationMap = <StreamConfigurationMap, see summary>
+  android.sensor.availableTestPatternModes = [0]
+  android.sensor.blackLevelPattern = BlackLevelPattern([64, 64], [64, 64])
+  android.sensor.calibrationTransform1 = ColorSpaceTransform([65536/65536, 0/65536, 0/65536], [0/65536, 65536/65536, 0/65536], [0/65536, 0/65536, 65536/65536])
+  android.sensor.calibrationTransform2 = ColorSpaceTransform([65536/65536, 0/65536, 0/65536], [0/65536, 65536/65536, 0/65536], [0/65536, 0/65536, 65536/65536])
+  android.sensor.colorTransform1 = ColorSpaceTransform([43699/65536, -10413/65536, -5619/65536], [-37614/65536, 91081/65536, 9373/65536], [-9036/65536, 17377/65536, 39559/65536])
+  android.sensor.colorTransform2 = ColorSpaceTransform([100366/65536, -30776/65536, -14094/65536], [-31210/65536, 94721/65536, 439/65536], [-4702/65536, 15645/65536, 15267/65536])
+  android.sensor.forwardMatrix1 = ColorSpaceTransform([44115/65536, 12782/65536, 6293/65536], [18100/65536, 53622/65536, -6187/65536], [1419/65536, -15234/65536, 67896/65536])
+  android.sensor.forwardMatrix2 = ColorSpaceTransform([37650/65536, 12059/65536, 13481/65536], [12702/65536, 48849/65536, 3984/65536], [-950/65536, -34648/65536, 89680/65536])
+  android.sensor.info.activeArraySize = Rect(0, 0 - 5760, 4312)
+  android.sensor.info.colorFilterArrangement = 3
+  android.sensor.info.exposureTimeRange = [100000, 16000000000]
+  android.sensor.info.maxFrameDuration = 16000000000
+  android.sensor.info.physicalSize = 7.39x5.55
+  android.sensor.info.pixelArraySize = 5760x4312
+  android.sensor.info.preCorrectionActiveArraySize = Rect(0, 0 - 5760, 4312)
+  android.sensor.info.sensitivityRange = [100, 16000]
+  android.sensor.info.timestampSource = 0
+  android.sensor.info.whiteLevel = 1023
+  android.sensor.maxAnalogSensitivity = 6400
+  android.sensor.orientation = 90
+  android.sensor.referenceIlluminant1 = 21
+  android.sensor.referenceIlluminant2 = 17
+  android.shading.availableModes = [0, 1, 2]
+  android.statistics.info.availableFaceDetectModes = [0, 1]
+  android.statistics.info.availableHotPixelMapModes = [false]
+  android.statistics.info.availableLensShadingMapModes = [0, 1]
+  android.statistics.info.maxFaceCount = 15
+  android.sync.maxLatency = 0
+  android.tonemap.availableToneMapModes = [0, 1, 2]
+  android.tonemap.maxCurvePoints = 101
+  com.mediatek.aovservicefeature.availableAovImageSize = [640, 480, 320, 240]
+  com.mediatek.aovservicefeature.availableAovModes = [0, 1]
+  com.mediatek.aovservicefeature.availablePipelineConfig = [0, 1]
+  com.mediatek.bgservicefeature.availableprereleasemodes = [1]
+  com.mediatek.control.capture.available.zsl.modes = [0, 1]
+  com.mediatek.control.capture.availablepostviewmodes = [0, 1]
+  com.mediatek.control.capture.default.zsl.mode = [0]
+  com.mediatek.control.capture.early.notification.support = [0, 1]
+  com.mediatek.control.capture.ispMetaSizeForRaw = [2560, 1920]
+  com.mediatek.control.capture.ispMetaSizeForYuv = [1440, 1080]
+  com.mediatek.cshotfeature.availableCShotModes = [0, 1]
+  com.mediatek.facefeature.availableforceface3a = [0, 1]
+  com.mediatek.flashfeature.calibration.available = [1]
+  com.mediatek.flashfeature.customization.available = [1]
+  com.mediatek.hdrfeature.availableHdrModesPhoto = [0, 1]
+  com.mediatek.hdrfeature.availableHdrModesVideo = [0]
+  com.mediatek.hdrfeature.availableMStreamHdrModes = [0]
+  com.mediatek.hdrfeature.availableStaggerHdrModes = [0]
+  com.mediatek.mfnrfeature.availableaismodes = [0]
+  com.mediatek.mfnrfeature.availablemfbmodes = [0]
+  com.mediatek.multicamfeature.availableMultiCamFeatureSensorManualUpdated = [983040, 983050, 983046, 983042, 983051, 983058, 917518, 524293, 65559, 65564]
+  com.mediatek.nrfeature.available3dnrmodes = [0, 1]
+  com.mediatek.streamingfeature.availableHfpsEISMaxResolutions = [3840, 2160, 60]
+  com.mediatek.streamingfeature.availableHfpsMaxResolutions = [1920, 1080, 60]
+  com.mediatek.streamingfeature.availableHfpsModes = [0, 1]
+  com.mediatek.streamingfeature.availableRecordStates = [0, 1]
+  com.mediatek.streamingfeature.cropOuterLinesEnable = [0]
+  com.mediatek.trackingaffeature.trackingafAvailableModes = [0]
+
+=== camera 3: all 102 keys
+  android.colorCorrection.availableAberrationModes = [0]
+  android.colorCorrection.availableModes = [0, 1, 2]
+  android.control.aeAvailableAntibandingModes = [0, 1, 2, 3]
+  android.control.aeAvailableModes = [0, 1, 2, 3]
+  android.control.aeAvailablePriorityModes = [0]
+  android.control.aeAvailableTargetFpsRanges = [[10, 10], [15, 15], [15, 20], [20, 20], [10, 30], [30, 30]]
+  android.control.aeCompensationRange = [-20, 20]
+  android.control.aeCompensationStep = 1/10
+  android.control.aeLockAvailable = true
+  android.control.afAvailableModes = [0]
+  android.control.availableEffects = [0]
+  android.control.availableModes = [0, 1, 2, 3]
+  android.control.availableSceneModes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18]
+  android.control.availableVideoStabilizationModes = [0]
+  android.control.awbAvailableModes = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  android.control.awbLockAvailable = true
+  android.control.maxRegionsAe = 1
+  android.control.maxRegionsAf = 0
+  android.control.maxRegionsAwb = 0
+  android.control.postRawSensitivityBoostRange = [100, 100]
+  android.control.zoomRatioRange = [1.0, 4.0]
+  android.edge.availableEdgeModes = [0, 1, 2]
+  android.flash.info.available = false
+  android.hotPixel.availableHotPixelModes = [0, 1, 2]
+  android.info.supportedHardwareLevel = 0
+  android.jpeg.availableThumbnailSizes = [0x0, 160x96, 192x108, 192x144]
+  android.lens.facing = 1
+  android.lens.info.availableApertures = [2.2]
+  android.lens.info.availableFilterDensities = [0.0]
+  android.lens.info.availableFocalLengths = [2.24]
+  android.lens.info.availableOpticalStabilization = [0]
+  android.lens.info.focusDistanceCalibration = 0
+  android.lens.info.hyperfocalDistance = 0.0
+  android.lens.info.minimumFocusDistance = 0.0
+  android.noiseReduction.availableNoiseReductionModes = [0, 1, 2, 3]
+  android.request.availableCapabilities = [0, 1, 2, 5, 3, 6, 9, 15]
+  android.request.maxNumInputStreams = 0
+  android.request.maxNumOutputProc = 3
+  android.request.maxNumOutputProcStalling = 1
+  android.request.maxNumOutputRaw = 1
+  android.request.partialResultCount = 10
+  android.request.pipelineMaxDepth = 8
+  android.scaler.availableMaxDigitalZoom = 4.0
+  android.scaler.croppingType = 0
+  android.scaler.mandatoryStreamCombinations = [android.hardware.camera2.params.MandatoryStreamCombination@2dd782bf, android.hardware.camera2.params.MandatoryStreamCombination@14a2cdc8, android.hardware.camera2.params.MandatoryStreamCombination@f264e40e, android.hardware.camera2.params.MandatoryStreamCombination@d4e72ebc, android.hardware.camera2.params.MandatoryStreamCombination@2e90b221, android.hardware.camera2.params.MandatoryStreamCombination@6f659dc9, android.hardware.camera2.params.MandatoryStreamCombination@cb2d6b67, android.hardware.camera2.params.MandatoryStreamCombination@e924ee92, android.hardware.camera2.params.MandatoryStreamCombination@c0d9f642, android.hardware.camera2.params.MandatoryStreamCombination@8c35a9b3, android.hardware.camera2.params.MandatoryStreamCombination@b166c863, android.hardware.camera2.params.MandatoryStreamCombination@15fb6b77, android.hardware.camera2.params.MandatoryStreamCombination@b2692e2a, android.hardware.camera2.params.MandatoryStreamCombination@241d973b, android.hardware.camera2.params.MandatoryStreamCombination@a8c04e4d, android.hardware.camera2.params.MandatoryStreamCombination@73511974, android.hardware.camera2.params.MandatoryStreamCombination@d282819a, android.hardware.camera2.params.MandatoryStreamCombination@ef980c13, android.hardware.camera2.params.MandatoryStreamCombination@646e5521, android.hardware.camera2.params.MandatoryStreamCombination@4de0cca0, android.hardware.camera2.params.MandatoryStreamCombination@4455dc91, android.hardware.camera2.params.MandatoryStreamCombination@eac43eb8, android.hardware.camera2.params.MandatoryStreamCombination@c6efd330, android.hardware.camera2.params.MandatoryStreamCombination@fc8fbd6d, android.hardware.camera2.params.MandatoryStreamCombination@6ceca0b9]
+  android.scaler.streamConfigurationMap = <StreamConfigurationMap, see summary>
+  android.sensor.availableTestPatternModes = [0]
+  android.sensor.blackLevelPattern = BlackLevelPattern([64, 64], [64, 64])
+  android.sensor.calibrationTransform1 = ColorSpaceTransform([65536/65536, 0/65536, 0/65536], [0/65536, 65536/65536, 0/65536], [0/65536, 0/65536, 65536/65536])
+  android.sensor.calibrationTransform2 = ColorSpaceTransform([65536/65536, 0/65536, 0/65536], [0/65536, 65536/65536, 0/65536], [0/65536, 0/65536, 65536/65536])
+  android.sensor.colorTransform1 = ColorSpaceTransform([43699/65536, -10413/65536, -5619/65536], [-37614/65536, 91081/65536, 9373/65536], [-9036/65536, 17377/65536, 39559/65536])
+  android.sensor.colorTransform2 = ColorSpaceTransform([100366/65536, -30776/65536, -14094/65536], [-31210/65536, 94721/65536, 439/65536], [-4702/65536, 15645/65536, 15267/65536])
+  android.sensor.forwardMatrix1 = ColorSpaceTransform([44115/65536, 12782/65536, 6293/65536], [18100/65536, 53622/65536, -6187/65536], [1419/65536, -15234/65536, 67896/65536])
+  android.sensor.forwardMatrix2 = ColorSpaceTransform([37650/65536, 12059/65536, 13481/65536], [12702/65536, 48849/65536, 3984/65536], [-950/65536, -34648/65536, 89680/65536])
+  android.sensor.info.activeArraySize = Rect(0, 0 - 1600, 1200)
+  android.sensor.info.colorFilterArrangement = 3
+  android.sensor.info.exposureTimeRange = [100000, 100000000]
+  android.sensor.info.maxFrameDuration = 100000000
+  android.sensor.info.physicalSize = 5.98x4.49
+  android.sensor.info.pixelArraySize = 1600x1200
+  android.sensor.info.preCorrectionActiveArraySize = Rect(0, 0 - 1600, 1200)
+  android.sensor.info.sensitivityRange = [100, 1600]
+  android.sensor.info.timestampSource = 1
+  android.sensor.info.whiteLevel = 1023
+  android.sensor.maxAnalogSensitivity = 1600
+  android.sensor.orientation = 90
+  android.sensor.referenceIlluminant1 = 21
+  android.sensor.referenceIlluminant2 = 17
+  android.shading.availableModes = [0, 1, 2]
+  android.statistics.info.availableFaceDetectModes = [0, 1]
+  android.statistics.info.availableHotPixelMapModes = [false]
+  android.statistics.info.availableLensShadingMapModes = [0, 1]
+  android.statistics.info.maxFaceCount = 15
+  android.sync.maxLatency = 0
+  android.tonemap.availableToneMapModes = [0, 1, 2]
+  android.tonemap.maxCurvePoints = 101
+  com.mediatek.aovservicefeature.availableAovImageSize = [640, 480, 320, 240]
+  com.mediatek.aovservicefeature.availableAovModes = [0, 1]
+  com.mediatek.aovservicefeature.availablePipelineConfig = [0, 1]
+  com.mediatek.bgservicefeature.availableprereleasemodes = [0, 1]
+  com.mediatek.control.capture.available.zsl.modes = [0, 1]
+  com.mediatek.control.capture.availablepostviewmodes = [0, 1]
+  com.mediatek.control.capture.default.zsl.mode = [0]
+  com.mediatek.control.capture.early.notification.support = [0, 1]
+  com.mediatek.control.capture.ispMetaSizeForRaw = [2560, 1920]
+  com.mediatek.control.capture.ispMetaSizeForYuv = [1440, 1080]
+  com.mediatek.cshotfeature.availableCShotModes = [0, 1]
+  com.mediatek.facefeature.availableforceface3a = [0, 1]
+  com.mediatek.flashfeature.calibration.available = [1]
+  com.mediatek.flashfeature.customization.available = [1]
+  com.mediatek.hdrfeature.availableHdrModesPhoto = [0, 1]
+  com.mediatek.hdrfeature.availableHdrModesVideo = [0]
+  com.mediatek.hdrfeature.availableMStreamHdrModes = [0]
+  com.mediatek.hdrfeature.availableStaggerHdrModes = [0]
+  com.mediatek.mfnrfeature.availableaismodes = [0]
+  com.mediatek.mfnrfeature.availablemfbmodes = [0]
+  com.mediatek.multicamfeature.availableMultiCamFeatureSensorManualUpdated = [983040, 983050, 983046, 983042, 983051, 983058, 917518, 524293, 65559, 65564]
+  com.mediatek.nrfeature.available3dnrmodes = [0, 1]
+  com.mediatek.smvrfeature.availableSmvrModes = [1280, 720, 240, 8, 1280, 720, 480, 8]
+  com.mediatek.streamingfeature.availableRecordStates = [0, 1]
+  com.mediatek.streamingfeature.cropOuterLinesEnable = [0]
+  com.mediatek.trackingaffeature.trackingafAvailableModes = [0]
+
