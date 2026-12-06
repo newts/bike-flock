@@ -99,6 +99,8 @@ object BurstWriter {
             if (job.timedOut) add("timed out")
             if (job.frames.size < job.requested) add("got ${job.frames.size}/${job.requested}")
             if (job.isoCapped) add("ISO capped")
+            // AF lock reported "not focused" (CONTROL_AF_STATE_NOT_FOCUSED_LOCKED = 5)
+            if (job.focusDpt == null && firstResult?.get(CaptureResult.CONTROL_AF_STATE) == 5) add("AF did not focus")
         }.joinToString(", ").ifEmpty { null }
 
         val json = JSONObject().apply {
