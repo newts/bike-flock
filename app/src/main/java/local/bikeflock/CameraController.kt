@@ -151,6 +151,20 @@ class CameraController(
         chars.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES)
             ?.maxWithOrNull(compareBy<Range<Int>> { it.upper }.thenBy { it.lower })
 
+    private var previewRequest: CaptureRequest? = null
+
+    /** One-off capture on the preview stream with an AF trigger (START = lock, CANCEL = resume continuous). */
+    private fun sendAfTrigger(trigger: Int) {
+        val d = device ?: return; val s = session ?: return; val base = previewRequest ?: return
+        try {
+            val b = d.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW)
+            for (k in base.keys) @Suppress("UNCHECKED_CAST") b.set(k as CaptureRequest.Key<Any>, base.get(k))
+            b.addTarget(previewSurface!!)
+            b.set(CaptureRequest.CONTROL_AF_TRIGGER, trigger)
+            s.capture(b.build(), null, handler)
+        } catch (e: Exception) { Log.w(TAG, "AF trigger failed: $e") }
+    }
+
     private fun startPreview() {
         val d = device ?: return
         val s = session ?: return
@@ -161,6 +175,7 @@ class CameraController(
             set(CaptureRequest.CONTROL_AE_MODE, CaptureRequest.CONTROL_AE_MODE_ON)
             fastestFpsRange()?.let { set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, it) }
         }.build()
+        previewRequest = rq
         s.setRepeatingRequest(rq, object : CameraCaptureSession.CaptureCallback() {
             override fun onCaptureCompleted(cs: CameraCaptureSession, r: CaptureRequest, res: TotalCaptureResult) {
                 val exp = res.get(CaptureResult.SENSOR_EXPOSURE_TIME) ?: return
@@ -233,10 +248,17 @@ class CameraController(
         if (d == null || s == null || r == null) { busy = false; return }
         val m = metering
         val plan = m?.let { planExposure(it) }
+        // "lock" (default): AF trigger locks the lens where continuous AF has it; no distance numbers involved.
+        // "freeze": AF off at the distance preview AF reports. Broken on this phone: the reported values
+        //           aren't real diopters (~4 for subjects 3-10 m) and the lens lands out of focus.
+        // "fixed": AF off at settings.fixedFocusDpt (needs a calibrated value; see focus sweep).
         val focus = when (settings.focusMode) {
             "fixed" -> settings.fixedFocusDpt
-            else -> m?.focusDpt
+            "freeze" -> m?.focusDpt
+            else -> null
         }
+        val afLock = focus == null
+        if (afLock) sendAfTrigger(CaptureRequest.CONTROL_AF_TRIGGER_START)
         val n = settings.burstSize.coerceIn(1, 30)
         val p = Pending(trigger, n, System.currentTimeMillis(), SystemClock.elapsedRealtimeNanos(),
             location, extra, m, plan, focus, jpegOrientation())
@@ -264,6 +286,9 @@ class CameraController(
                 if (focus != null) {
                     set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_OFF)
                     set(CaptureRequest.LENS_FOCUS_DISTANCE, focus)
+                } else {
+                    // Same mode as preview, no trigger: AF stays in the locked state set above.
+                    set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE)
                 }
                 // FAST processing keeps the frame rate up; the HQ path can halve it.
                 set(CaptureRequest.NOISE_REDUCTION_MODE, CaptureRequest.NOISE_REDUCTION_MODE_FAST)
@@ -322,6 +347,7 @@ class CameraController(
         if (pending === p) pending = null
         lastBurstEndMs = SystemClock.elapsedRealtime()
         busy = false
+        if (p.focusDpt == null) sendAfTrigger(CaptureRequest.CONTROL_AF_TRIGGER_CANCEL)
         // JPEGs whose result never arrived still get saved, without per-frame metadata.
         for ((ts, j) in p.orphanJpegs) p.frames[ts] = Frame(null, j)
         val frames = p.frames.toSortedMap().values.toList()

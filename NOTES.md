@@ -69,3 +69,19 @@ SoC MediaTek MT6835 (Dimensity 6300), camera HAL is HIDL Camera3.
 - User says the IR camera (id 2) switches its IR LEDs on automatically in the dark. Intended use: plates
   closer than ~3 m. Cameras can't run concurrently (no concurrent camera id sets), so switching 0↔2 on the fly
   (e.g. by radar distance) means closing and reopening the camera: expect ~0.5–1 s. Revisit in Phase 3.
+
+## Focus (parking-lot test, 2026-12-06 15:50, 13 bursts in ~/bike-flock-data/bursts)
+- **All plates were out of focus** (defocus, not motion blur: 1/1000 s). Burst used focus mode "freeze":
+  AF off at the LENS_FOCUS_DISTANCE preview AF reported. Preview reported PASSIVE_FOCUSED at ~4.0 "dpt"
+  for subjects 3–10 m away. LENS_INFO_FOCUS_DISTANCE_CALIBRATION is UNCALIBRATED on cam 0, and in practice
+  the reported number does not put the lens back in focus when used as a manual value.
+- Fix: default focus mode is now **"lock"**: send CONTROL_AF_TRIGGER_START on the preview stream at trigger
+  (locks the lens wherever continuous AF has it), burst with AF_MODE_CONTINUOUS_PICTURE and no trigger
+  (stays locked), then AF_TRIGGER_CANCEL afterwards. No distance numbers involved.
+  (Setting key renamed focusMode → focusMode2 so old installs pick up the new default.)
+- Probe → **Focus sweep** shoots continuous-AF + manual values 0–10 and scores centre sharpness, to find which
+  manual value really focuses at a measured distance (for a future fixed-focus mode). Not yet calibrated.
+- Exposure at dusk: preview metered 1/30 s ISO ~150–330 → 1/1000 s wanted ISO 5000–11000, capped at 3200
+  (~1.5 stops under). Images dim but usable. Daylight should be fine; at dusk consider 1/500 s or ISO cap 6400.
+- Aiming: phone held portrait put cars in the top third, 2/3 asphalt. Holding landscape gives landscape
+  frames (JPEG orientation follows the device).

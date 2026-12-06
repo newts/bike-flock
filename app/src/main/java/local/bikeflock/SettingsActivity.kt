@@ -75,10 +75,11 @@ class SettingsActivity : Activity() {
         num("ISO cap", { s.isoCap.toString() }, false) { s.isoCap = it.toInt().coerceIn(100, 16000) }
 
         spinner("Focus during burst", listOf(
-            "freeze" to "freeze what continuous AF found",
-            "fixed" to "fixed distance (below)",
+            "lock" to "AF lock (recommended)",
+            "fixed" to "fixed value (below; see focus sweep)",
+            "freeze" to "AF off at reported distance (broken here)",
         ), s.focusMode) { s.focusMode = it }
-        num("Fixed focus, diopters (1/m; 0 = ∞, 0.2 = 5 m, 0.5 = 2 m)", { s.fixedFocusDpt.toString() }, true) { s.fixedFocusDpt = it.toFloat().coerceIn(0f, 20f) }
+        num("Fixed focus value (nominally diopters, but uncalibrated on this phone)", { s.fixedFocusDpt.toString() }, true) { s.fixedFocusDpt = it.toFloat().coerceIn(0f, 20f) }
 
         num("JPEG quality (50–100)", { s.jpegQuality.toString() }, false) { s.jpegQuality = it.toInt().coerceIn(50, 100) }
         num("Cooldown between bursts, s", { s.cooldownS.toString() }, true) { s.cooldownS = it.toFloat().coerceIn(0f, 120f) }

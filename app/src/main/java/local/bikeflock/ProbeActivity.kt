@@ -37,6 +37,7 @@ class ProbeActivity : Activity() {
             addView(Button(context).apply { text = "Probe again"; setOnClickListener { probe() } })
             addView(Button(context).apply { text = "Share"; setOnClickListener { share() } })
             addView(Button(context).apply { text = "Test shots"; setOnClickListener { testShots() } })
+            addView(Button(context).apply { text = "Focus sweep"; setOnClickListener { focusSweep() } })
         }
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -53,6 +54,8 @@ class ProbeActivity : Activity() {
             requestPermissions(arrayOf(Manifest.permission.CAMERA), 1)
         } else if (intent.getBooleanExtra("testshots", false)) {
             testShots()   // adb shell am start -n local.bikeflock/.ProbeActivity --ez testshots true
+        } else if (intent.getBooleanExtra("sweep", false)) {
+            focusSweep()  // adb shell am start -n local.bikeflock/.ProbeActivity --ez sweep true
         } else {
             probe()
         }
@@ -62,6 +65,13 @@ class ProbeActivity : Activity() {
         out.text = "Test shots: point the phone at something with detail (a parked car, a sign)…\n"
         Thread {
             TestShots.runAll(this) { line -> runOnUiThread { out.append(line + "\n") } }
+        }.start()
+    }
+
+    private fun focusSweep() {
+        out.text = "Focus sweep: aim at a detailed subject (a plate) at a MEASURED distance, centred, and hold still (~25 s)…\n"
+        Thread {
+            FocusSweep.run(this) { line -> runOnUiThread { out.append(line + "\n") } }
         }.start()
     }
 

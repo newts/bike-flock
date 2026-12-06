@@ -38,10 +38,11 @@ class Settings(context: Context) {
         get() = p.getInt("isoCap", 3200)
         set(v) = p.edit().putInt("isoCap", v).apply()
 
-    /** Focus: "freeze" = use what continuous AF found in preview, locked for the burst; "fixed" = fixedFocusDpt. */
+    /** Focus: "lock" = AF-trigger lock where continuous AF is; "freeze" = AF off at preview's reported distance
+     *  (unreliable on the X31); "fixed" = AF off at fixedFocusDpt. */
     var focusMode: String
-        get() = p.getString("focusMode", "freeze")!!
-        set(v) = p.edit().putString("focusMode", v).apply()
+        get() = p.getString("focusMode2", "lock")!!
+        set(v) = p.edit().putString("focusMode2", v).apply()
 
     /** Diopters (1/m). 0 = infinity, 0.33 ≈ hyperfocal (3 m). Uncalibrated on this phone: approximate. */
     var fixedFocusDpt: Float
