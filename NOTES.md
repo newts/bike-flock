@@ -37,7 +37,16 @@ SoC MediaTek MT6835 (Dimensity 6300), camera HAL is HIDL Camera3.
   Exposure 1/10000 s .. 16 s, ISO 100..16000 (analog to 6400). 1/1000 s is fine.
 - Zoom ratio range 1.0–4.0. AF: continuous/auto/off on cam 0 and 2. No OIS, no EIS.
 - Focal length in px for distance estimates (cam 0, 4624 wide): ≈ 3398 px at 1x. Calibrate anyway.
-- Cameras 2 and 3 don't appear in `cameraIdList` but `getCameraCharacteristics("2")` works.
-  Whether they can be *opened* and streamed: pending a test shot with the phone unlocked.
+- Cameras 2 and 3 don't appear in `cameraIdList`, but **both open and stream fine** by id ("2", "3").
+- **Camera 2 is monochrome** (output is grayscale): the IR night-vision camera. 5760x4320 JPEG,
+  AF works, zoom 1–4. Worth trying for night plates (plates are retroreflective; ALPR cams use IR).
+  The IR LEDs are not exposed through Camera2 as far as we know (cam 2 reports flash=false).
+- Camera 3 (macro) is fixed focus and blurry beyond ~10 cm: useless for plates.
+- **Zoom 2.0 on cam 0 gives real extra detail**, not just an upscaled crop. Test (window screen mesh, 2026-12-06):
+  1x centre crop upscaled 2x vs native 2x frame → edge variance 572 vs 2610; mesh visibly resolved at 2x
+  with the colour aliasing typical of an in-sensor quad-Bayer remosaic crop. So default capture = cam 0,
+  zoom 2.0, 4608x3456 JPEG. (Cam 2 1x vs 2x comparison invalid: the 1x shot missed focus.)
+- Test-shot gotchas: JPEGs come out sideways (sensor orientation 90°, we didn't set JPEG_ORIENTATION);
+  "high-res" sizes on the front camera are upscaled (4608x3456 from a 2304x1728 sensor).
 - Gotcha: with the screen off/locked, camera streaming fails with `Error starting camera streaming ops: -13`
   (app-op denied) and the device closes. Test with the phone unlocked and the app in front.
