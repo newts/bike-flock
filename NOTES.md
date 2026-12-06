@@ -50,3 +50,22 @@ SoC MediaTek MT6835 (Dimensity 6300), camera HAL is HIDL Camera3.
   "high-res" sizes on the front camera are upscaled (4608x3456 from a 2304x1728 sensor).
 - Gotcha: with the screen off/locked, camera streaming fails with `Error starting camera streaming ops: -13`
   (app-op denied) and the device closes. Test with the phone unlocked and the app in front.
+
+## Phase 1b/1c: burst capture (2026-12-06)
+- App structure (plain Views, no Compose/AppCompat; only dependency is androidx.exifinterface):
+  `MainActivity` (preview + slider + status), `SettingsActivity`, `ProbeActivity` (1a probe + test shots),
+  `CameraController` (Camera2), `BurstWriter` (files, EXIF, burst.json), `LocationTracker`, `SlideToFire`.
+- Exposure: the preview runs auto-exposure; on trigger the burst uses the fixed shutter (default 1/1000 s) and
+  ISO = preview_ISO × preview_exposure / shutter, capped at the ISO cap (default 3200; analog max is 6400).
+  `iso_capped: true` in burst.json means the frames are darker than the meter wanted.
+- Focus: default "freeze": AF off for the burst, lens set to the distance continuous AF last reported.
+- Burst speed (cam 0, 4608x3456, 2x zoom, 1/1000 s): first ~6 frames at 33 ms intervals (30 fps, faster than
+  the 15 fps min-frame-duration claims), then 100–170 ms gaps. Needed ImageReader maxImages = burst+2;
+  with 6 buffers it stalled after 4 frames. 8 frames ≈ 430 ms.
+- The HAL applies JPEG_ORIENTATION by rotating pixels (EXIF Orientation = 0); portrait gives 3456x4608.
+- Rolling shutter skew ≈ 32 ms at full size: moving cars will lean slightly. Fine for plates.
+- Sensor timestamps are not REALTIME on this phone, so per-frame wall time = trigger time + offset from frame 0.
+- burst.json is written last via a .tmp file + rename (Phase 2 relies on its presence = complete).
+- User says the IR camera (id 2) switches its IR LEDs on automatically in the dark. Intended use: plates
+  closer than ~3 m. Cameras can't run concurrently (no concurrent camera id sets), so switching 0↔2 on the fly
+  (e.g. by radar distance) means closing and reopening the camera: expect ~0.5–1 s. Revisit in Phase 3.

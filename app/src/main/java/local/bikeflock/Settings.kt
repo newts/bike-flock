@@ -1,0 +1,69 @@
+package local.bikeflock
+
+import android.content.Context
+import android.content.SharedPreferences
+
+/** All user-tunable values, stored in SharedPreferences. Host addresses etc. live here, never in source. */
+class Settings(context: Context) {
+    private val p: SharedPreferences = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    var cameraId: String
+        get() = p.getString("cameraId", "0")!!
+        set(v) = p.edit().putString("cameraId", v).apply()
+
+    /** "WxH", or "" for the largest available. */
+    var jpegSize: String
+        get() = p.getString("jpegSize", "")!!
+        set(v) = p.edit().putString("jpegSize", v).apply()
+
+    var zoom: Float
+        get() = p.getFloat("zoom", 2.0f)
+        set(v) = p.edit().putFloat("zoom", v).apply()
+
+    var burstSize: Int
+        get() = p.getInt("burstSize", 8)
+        set(v) = p.edit().putInt("burstSize", v).apply()
+
+    /** Manual exposure on/off. Off = auto-exposure, highest fps range, AE locked for the burst. */
+    var manualExposure: Boolean
+        get() = p.getBoolean("manualExposure", true)
+        set(v) = p.edit().putBoolean("manualExposure", v).apply()
+
+    /** Shutter as the denominator: 1000 means 1/1000 s. */
+    var shutterDenom: Int
+        get() = p.getInt("shutterDenom", 1000)
+        set(v) = p.edit().putInt("shutterDenom", v).apply()
+
+    var isoCap: Int
+        get() = p.getInt("isoCap", 3200)
+        set(v) = p.edit().putInt("isoCap", v).apply()
+
+    /** Focus: "freeze" = use what continuous AF found in preview, locked for the burst; "fixed" = fixedFocusDpt. */
+    var focusMode: String
+        get() = p.getString("focusMode", "freeze")!!
+        set(v) = p.edit().putString("focusMode", v).apply()
+
+    /** Diopters (1/m). 0 = infinity, 0.33 ≈ hyperfocal (3 m). Uncalibrated on this phone: approximate. */
+    var fixedFocusDpt: Float
+        get() = p.getFloat("fixedFocusDpt", 0.2f)
+        set(v) = p.edit().putFloat("fixedFocusDpt", v).apply()
+
+    var jpegQuality: Int
+        get() = p.getInt("jpegQuality", 95)
+        set(v) = p.edit().putInt("jpegQuality", v).apply()
+
+    var cooldownS: Float
+        get() = p.getFloat("cooldownS", 3f)
+        set(v) = p.edit().putFloat("cooldownS", v).apply()
+
+    var repeatS: Float
+        get() = p.getFloat("repeatS", 5f)
+        set(v) = p.edit().putFloat("repeatS", v).apply()
+
+    fun snapshot(): Map<String, Any> = mapOf(
+        "cameraId" to cameraId, "jpegSize" to jpegSize, "zoom" to zoom, "burstSize" to burstSize,
+        "manualExposure" to manualExposure, "shutterDenom" to shutterDenom, "isoCap" to isoCap,
+        "focusMode" to focusMode, "fixedFocusDpt" to fixedFocusDpt, "jpegQuality" to jpegQuality,
+        "cooldownS" to cooldownS,
+    )
+}
