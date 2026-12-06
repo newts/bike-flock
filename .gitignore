@@ -1,0 +1,14 @@
+.gradle/
+build/
+*/build/
+local.properties
+*.jks
+*.keystore
+*.pem
+*_key
+*.key
+id_*
+/secrets/
+/local-config.*
+.idea/
+*.iml
