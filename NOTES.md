@@ -89,3 +89,13 @@ SoC MediaTek MT6835 (Dimensity 6300), camera HAL is HIDL Camera3.
 ## Wireless adb
 - Phone on `<home-ssid>` = <lan-address> (DHCP; reserve it on the router to keep it). `adb -d tcpip 5555` once over
   USB, then `adb connect <lan-address>:5555`. Survives unplugging, not a phone reboot.
+
+## IR illumination (night test 2026-12-06 17:34)
+- IR burst (cam 2, 1/250 s, ISO 6400) came out black (mean luminance ~1/255): **the IR LEDs did not turn on**.
+- The LEDs are not a camera feature: no Camera2 or MediaTek vendor tag controls them (`dumpsys media.camera`).
+  The stock camera (`com.mediatek.camera`, /system_ext/app/PriCamera, a SYSTEM/persistent app) writes
+  `1`/`0` to `/sys/class/flash_irtouch/flash_irtouch_data/irtouch_value` (method `setRedLightValue`;
+  older builds used `/sys/class/flashlight_core/flashlight/flashlight_irtorch`). Props: ro.odm.infrared=1.
+- SELinux blocks both the adb shell and our app (`runas_app` context): "Permission denied". **Without root,
+  a third-party app cannot switch the IR LEDs.** Options: root (bootloader unlock + Magisk, wipes the phone),
+  an external 850 nm IR illuminator (cam 2 sees any IR), or the stock app hand-off trick (untested, unlikely).
