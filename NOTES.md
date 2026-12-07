@@ -99,3 +99,27 @@ SoC MediaTek MT6835 (Dimensity 6300), camera HAL is HIDL Camera3.
 - SELinux blocks both the adb shell and our app (`runas_app` context): "Permission denied". **Without root,
   a third-party app cannot switch the IR LEDs.** Options: root (bootloader unlock + Magisk, wipes the phone),
   an external 850 nm IR illuminator (cam 2 sees any IR), or the stock app hand-off trick (untested, unlikely).
+
+## Phase 2: sync (2026-12-06)
+- **Library:** `com.github.mwiede:jsch` 2.28.9 + `org.bouncycastle:bcprov-jdk18on` 1.87. JSch picks JDK 11/15
+  classes for XDH/EdDSA from META-INF/versions, which Android (D8) ignores, so `SshKeys` forces JSch's
+  Bouncy Castle implementations: `xdh`, `keypairgen.eddsa`, `keypairgen_fromprivate.eddsa`, `ssh-ed25519`
+  → `com.jcraft.jsch.bc.*`. No BC provider registration needed (JSch uses BC's lightweight API).
+- **Gotcha:** `KeyPair.writePrivateKey()` throws UnsupportedOperationException for Ed25519 (PEM format);
+  use `writeOpenSSHv1PrivateKey(out, null)`.
+- Phone key: Ed25519, private in `filesDir/ssh/id_ed25519` (app-only), public copied to
+  `/sdcard/Android/data/local.bikeflock/files/platecam.pub`. Fingerprint <fingerprint>.
+- Host key pinned TOFU as a SHA256 fingerprint in prefs, one pin for all addresses. Pinned server ed25519
+  <fingerprint> (verified against /etc/ssh/ssh_host_ed25519_key.pub).
+- Path choice: SSID == home → LAN; VPN up → WG host (empty = LAN host); then try the rest anyway with a 2 s
+  TCP test, because the SSID is usually hidden to background work.
+- **WireGuard:** sshd log shows logins from <wg-address>, so WG clients reach server at its LAN IP <lan-address>
+  directly (WG server routes the LAN). wgHost left empty = use LAN address.
+- Remote protocol: `incoming/<burst>.part/`, files as `x.part` → size check → rename, burst.json last, list +
+  compare sizes, then rename dir to `<burst>` (atomic; triggers the path unit). Archiver moves it to
+  `archive/YYYY/MM/DD/` (owned by the setup user) and leaves `incoming/done/<burst>` so a crash-retry doesn't re-upload.
+- Triggers: NetworkCallback (default network + any Wi-Fi), WorkManager periodic 15 min, after every burst,
+  and the Sync button. Uploaded bursts are logged to files/uploaded.log.
+- server side: `server/setup-server.sh` (run with sudo; idempotent). sshd drop-in validated with `sshd -t`;
+  it ends with `Match all` because it is Included at the top of sshd_config. ufw is disabled on server.
+- Test trick: adb shell can create folders in /sdcard/Android/data/local.bikeflock/files/bursts/ to fake a burst.

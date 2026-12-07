@@ -1,0 +1,36 @@
+#!/bin/bash
+# Move complete bursts from the SFTP drop folder into the archive.
+# Complete = a folder in incoming/ without a .part suffix that contains burst.json.
+# Leaves an empty marker incoming/done/<burst> so the phone knows not to re-upload after a crash.
+set -euo pipefail
+ROOT=${PLATECAM_ROOT:-/srv/platecam}
+IN=$ROOT/incoming
+ARCH=$ROOT/archive
+OWNER=${PLATECAM_OWNER:-__OWNER__}
+
+shopt -s nullglob
+mkdir -p "$IN/done"
+[[ $EUID -eq 0 ]] && chown root:root "$IN/done"; chmod 755 "$IN/done"
+for d in "$IN"/*/; do
+    d=${d%/}; name=$(basename "$d")
+    [[ $name == *.part || $name == done ]] && continue
+    [[ -f $d/burst.json ]] || continue
+    if [[ $name =~ ^([0-9]{4})([0-9]{2})([0-9]{2})- ]]; then
+        sub="${BASH_REMATCH[1]}/${BASH_REMATCH[2]}/${BASH_REMATCH[3]}"
+    else
+        sub="unsorted"
+    fi
+    dest="$ARCH/$sub/$name"; n=2
+    while [[ -e $dest ]]; do dest="$ARCH/$sub/$name-$n"; n=$((n+1)); done
+    mkdir -p "$ARCH/$sub"
+    mv "$d" "$dest"
+    chown -R "$OWNER:$OWNER" "$dest"
+    chmod 755 "$dest"; chmod 644 "$dest"/*
+    touch "$IN/done/$name"
+    logger -t platecam-archive "archived $name -> $dest"
+done
+# Archive dirs owned by the user, so their tools can write result.json next to bursts (Phase 4).
+chown "$OWNER:$OWNER" "$ARCH"
+find "$ARCH" -mindepth 1 -maxdepth 3 -type d ! -user "$OWNER" -exec chown "$OWNER:$OWNER" {} +
+# Forget done markers after 30 days.
+find "$IN/done" -type f -mtime +30 -delete

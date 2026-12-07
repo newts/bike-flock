@@ -61,6 +61,48 @@ class Settings(context: Context) {
         get() = p.getFloat("repeatS", 5f)
         set(v) = p.edit().putFloat("repeatS", v).apply()
 
+    // ---- sync (Phase 2). Host addresses are set on the phone, never in source. ----
+
+    /** server on the home LAN, e.g. <lan-address> */
+    var lanHost: String
+        get() = p.getString("lanHost", "")!!
+        set(v) = p.edit().putString("lanHost", v.trim()).apply()
+
+    /** server as reached over WireGuard. Empty = same as lanHost (if the WG server routes the LAN). */
+    var wgHost: String
+        get() = p.getString("wgHost", "")!!
+        set(v) = p.edit().putString("wgHost", v.trim()).apply()
+
+    var sshPort: Int
+        get() = p.getInt("sshPort", 22)
+        set(v) = p.edit().putInt("sshPort", v).apply()
+
+    var sshUser: String
+        get() = p.getString("sshUser", "platecam")!!
+        set(v) = p.edit().putString("sshUser", v.trim()).apply()
+
+    var homeSsid: String
+        get() = p.getString("homeSsid", "")!!
+        set(v) = p.edit().putString("homeSsid", v.trim()).apply()
+
+    /** Path inside the sftp chroot. */
+    var remoteDir: String
+        get() = p.getString("remoteDir", "/incoming")!!
+        set(v) = p.edit().putString("remoteDir", v.trim()).apply()
+
+    var syncEnabled: Boolean
+        get() = p.getBoolean("syncEnabled", true)
+        set(v) = p.edit().putBoolean("syncEnabled", v).apply()
+
+    var deleteAfterUpload: Boolean
+        get() = p.getBoolean("deleteAfterUpload", true)
+        set(v) = p.edit().putBoolean("deleteAfterUpload", v).apply()
+
+    /** Pinned server host key (trust on first use): "type base64", plus its SHA256 fingerprint. */
+    var pinnedHostKey: String
+        get() = p.getString("pinnedHostKey", "")!!
+        set(v) = p.edit().putString("pinnedHostKey", v).apply()
+
     fun snapshot(): Map<String, Any> = mapOf(
         "cameraId" to cameraId, "jpegSize" to jpegSize, "zoom" to zoom, "burstSize" to burstSize,
         "manualExposure" to manualExposure, "shutterDenom" to shutterDenom, "isoCap" to isoCap,

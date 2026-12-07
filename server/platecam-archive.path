@@ -1,0 +1,10 @@
+[Unit]
+Description=Watch the platecam SFTP drop for finished bursts
+
+[Path]
+# The phone renames <burst>.part -> <burst> when a burst is complete: that is a change in this directory.
+PathChanged=/srv/platecam/incoming
+Unit=platecam-archive.service
+
+[Install]
+WantedBy=multi-user.target

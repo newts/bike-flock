@@ -1,0 +1,6 @@
+[Unit]
+Description=Archive complete bike-flock bursts from the platecam SFTP drop
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/platecam-archive

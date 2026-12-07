@@ -85,9 +85,55 @@ class SettingsActivity : Activity() {
         num("Cooldown between bursts, s", { s.cooldownS.toString() }, true) { s.cooldownS = it.toFloat().coerceIn(0f, 120f) }
         num("Repeat interval, s (walk-by testing)", { s.repeatS.toString() }, true) { s.repeatS = it.toFloat().coerceIn(1f, 3600f) }
 
-        form.addView(TextView(this).apply {
-            text = "\nSync hosts, SSID and radar trigger rules arrive with Phases 2 and 3."
+        fun text(t: String, get: () -> String, set: (String) -> Unit) {
+            label(t)
+            val e = EditText(this).apply { setText(get()); inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI }
+            form.addView(e)
+            saves += { set(e.text.toString()) }
+        }
+
+        form.addView(TextView(this).apply { text = "\n── Sync to server ──"; textSize = 18f })
+        val syncOn = CheckBox(this).apply { text = "Sync enabled"; isChecked = s.syncEnabled }
+        form.addView(syncOn); saves += { s.syncEnabled = syncOn.isChecked }
+        val del = CheckBox(this).apply { text = "Delete from phone after verified upload"; isChecked = s.deleteAfterUpload }
+        form.addView(del); saves += { s.deleteAfterUpload = del.isChecked }
+        text("Home Wi-Fi SSID", { s.homeSsid }) { s.homeSsid = it }
+        text("server LAN address", { s.lanHost }) { s.lanHost = it }
+        text("server WireGuard address (empty = same as LAN)", { s.wgHost }) { s.wgHost = it }
+        num("SSH port", { s.sshPort.toString() }, false) { s.sshPort = it.toInt().coerceIn(1, 65535) }
+        text("SSH user", { s.sshUser }) { s.sshUser = it }
+        text("Remote folder (inside the chroot)", { s.remoteDir }) { s.remoteDir = it }
+
+        val keyInfo = TextView(this).apply { setTextIsSelectable(true); setPadding(0, 24, 0, 0) }
+        form.addView(keyInfo)
+        Thread {
+            val line = try { SshKeys.publicKeyLine(this) + "\nfingerprint " + SshKeys.publicKeyFingerprint(this) } catch (e: Exception) { "key error: $e" }
+            runOnUiThread {
+                keyInfo.text = "This phone's public key (also at files/platecam.pub):\n$line\n\n" +
+                    "Pinned server host key: ${s.pinnedHostKey.ifEmpty { "none yet (pinned on first connect)" }}"
+            }
+        }.start()
+        val keyButtons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        keyButtons.addView(Button(this).apply {
+            text = "Share public key"
+            setOnClickListener {
+                val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                    type = "text/plain"; putExtra(android.content.Intent.EXTRA_TEXT, SshKeys.publicKeyLine(context))
+                }
+                startActivity(android.content.Intent.createChooser(send, "Public key"))
+            }
         })
+        keyButtons.addView(Button(this).apply {
+            text = "Forget host key"
+            setOnClickListener {
+                android.app.AlertDialog.Builder(context)
+                    .setMessage("Forget the pinned server host key? The next connection will trust whatever key it sees.")
+                    .setPositiveButton("Forget") { _, _ -> s.pinnedHostKey = ""; recreate() }
+                    .setNegativeButton("Cancel", null).show()
+            }
+        })
+        form.addView(keyButtons)
+        form.addView(TextView(this).apply { text = "\nRadar trigger rules arrive with Phase 3." })
         form.addView(Button(this).apply {
             text = "Save"
             setOnClickListener { save(); finish() }

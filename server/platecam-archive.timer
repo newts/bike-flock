@@ -1,0 +1,10 @@
+[Unit]
+Description=Safety net: archive platecam bursts every 10 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+Unit=platecam-archive.service
+
+[Install]
+WantedBy=timers.target

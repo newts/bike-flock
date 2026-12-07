@@ -39,6 +39,7 @@ class MainActivity : Activity(), CameraController.Listener {
     private lateinit var storageText: TextView
     private lateinit var lastText: TextView
     private lateinit var otherText: TextView
+    private lateinit var syncText: TextView
     private lateinit var slider: SlideToFire
     private lateinit var repeatSwitch: Switch
 
@@ -78,7 +79,8 @@ class MainActivity : Activity(), CameraController.Listener {
         gpsText = mono()
         storageText = mono()
         lastText = mono()
-        otherText = mono().apply { setTextColor(Color.GRAY); text = "sync: not yet (Phase 2)\nradar: not yet (Phase 3)" }
+        syncText = mono()
+        otherText = mono().apply { setTextColor(Color.GRAY); text = "radar: not yet (Phase 3)" }
         slider = SlideToFire(this).apply { onFire = { fire("slider") } }
         repeatSwitch = Switch(this).apply {
             setTextColor(Color.LTGRAY)
@@ -99,6 +101,10 @@ class MainActivity : Activity(), CameraController.Listener {
             setPadding(16, 0, 16, 0)
             addView(repeatSwitch, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
             addView(Button(context).apply {
+                text = "Sync"
+                setOnClickListener { syncText.text = "sync: starting…"; Thread { Syncer.syncNow(context, "button") }.start() }
+            })
+            addView(Button(context).apply {
                 text = "Settings"
                 setOnClickListener { startActivity(Intent(context, SettingsActivity::class.java)) }
             })
@@ -109,7 +115,7 @@ class MainActivity : Activity(), CameraController.Listener {
         }
         val info = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            addView(cameraText); addView(gpsText); addView(storageText); addView(lastText); addView(otherText)
+            addView(cameraText); addView(gpsText); addView(storageText); addView(lastText); addView(syncText); addView(otherText)
         }
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -157,12 +163,16 @@ class MainActivity : Activity(), CameraController.Listener {
         orientation.enable()
         updateGps(location.last)
         updateStorage()
+        Syncer.onStatus = { runOnUiThread { showSync(it); updateStorage() } }
+        NetState.onChange = { runOnUiThread { showSync(Syncer.status) } }
+        showSync(Syncer.status)
         maybeOpen()
         if (repeatSwitch.isChecked) { main.removeCallbacks(repeatTick); main.postDelayed(repeatTick, 1000) }
     }
 
     override fun onPause() {
         super.onPause()
+        Syncer.onStatus = null; NetState.onChange = null
         resumed = false
         main.removeCallbacks(repeatTick)
         camera.close()
@@ -216,12 +226,20 @@ class MainActivity : Activity(), CameraController.Listener {
             info.exposureNs?.let { CameraController.shutter(it) } ?: "?", info.iso?.toString() ?: "?",
             info.problems?.let { "\n  ⚠ $it" } ?: "")
         updateStorage()
+        SyncWorker.kick(this, "new burst")
     }
 
     override fun onCameraError(text: String) {
         slider.isEnabled = true
         lastText.text = "camera: $text"
         Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun showSync(st: Syncer.Status) {
+        val t = if (st.time > 0) java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US).format(java.util.Date(st.time)) else "--"
+        syncText.text = "net: ${NetState.describe()}\n" +
+            "sync $t ${if (Syncer.running) "…" else if (st.ok) "✓" else "✗"} ${st.message}" +
+            (st.path?.let { "\n  via $it" } ?: "")
     }
 
     private fun updateGps(l: Location?) {
