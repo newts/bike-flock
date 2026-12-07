@@ -24,13 +24,13 @@ class SyncWorker(context: Context, params: WorkerParameters) : Worker(context, p
     companion object {
         private val net = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
 
-        /** Sync soon (network change, new burst, button). Coalesces with a pending request. */
+        /** Sync soon (network change, new burst, button). REPLACE so a fresh trigger is not swallowed by an old retry sitting in backoff (Syncer guards against overlap). */
         fun kick(context: Context, reason: String) {
             val req = OneTimeWorkRequestBuilder<SyncWorker>()
                 .setConstraints(net)
                 .setInputData(workDataOf("reason" to reason))
                 .build()
-            WorkManager.getInstance(context).enqueueUniqueWork("sync-now", ExistingWorkPolicy.KEEP, req)
+            WorkManager.getInstance(context).enqueueUniqueWork("sync-now", ExistingWorkPolicy.REPLACE, req)
         }
 
         fun schedulePeriodic(context: Context) {

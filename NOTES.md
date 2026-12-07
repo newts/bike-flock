@@ -123,3 +123,12 @@ SoC MediaTek MT6835 (Dimensity 6300), camera HAL is HIDL Camera3.
 - server side: `server/setup-server.sh` (run with sudo; idempotent). sshd drop-in validated with `sshd -t`;
   it ends with `Match all` because it is Included at the top of sshd_config. ufw is disabled on server.
 - Test trick: adb shell can create folders in /sdcard/Android/data/local.bikeflock/files/bursts/ to fake a burst.
+
+### Phase 2 verified (2026-12-07)
+- `sudo bash server/setup-server.sh` run; first real sync over LAN (<home-ssid>) uploaded 2 bursts, archived to
+  /srv/platecam/archive/YYYY/MM/DD/ owned by the setup user, deleted from phone.
+- Gotcha: sync-now used ExistingWorkPolicy.KEEP, so a failed attempt sitting in retry backoff swallowed later
+  network-change kicks. Now REPLACE (Syncer.running guards overlap).
+- Daylight burst 20261207-121655-slider: 1/1000 s ISO 449, AF lock (af_state 4) on all frames; plates at ~8-12 m
+  readable at full res. Softness is NR, not blur/focus.
+- Non-login shells here lack ANDROID_HOME: `export ANDROID_HOME=~/Android/Sdk` before ./gradlew.
