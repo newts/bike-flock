@@ -15,3 +15,5 @@ id_*
 
 # phone key copied here for setup (public, but no need to commit)
 server/platecam.pub
+CLAUDE.md
+LOCAL.md

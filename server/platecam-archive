@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT=${PLATECAM_ROOT:-/srv/platecam}
 IN=$ROOT/incoming
 ARCH=$ROOT/archive
-OWNER=${PLATECAM_OWNER:-__OWNER__}
+OWNER=${PLATECAM_OWNER:-__OWNER__}   # filled in by setup-server.sh
 
 shopt -s nullglob
 mkdir -p "$IN/done"

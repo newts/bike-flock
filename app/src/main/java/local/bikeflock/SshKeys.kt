@@ -60,7 +60,7 @@ object SshKeys {
     }
 
     /**
-     * Trust-on-first-use pin for server, shared by all addresses (LAN and WireGuard reach the same machine).
+     * Trust-on-first-use pin for the server, shared by all addresses (LAN and WireGuard reach the same machine).
      * Stored in Settings.pinnedHostKey as "<sha256 fingerprint>".
      */
     class PinnedRepo(private val settings: Settings) : HostKeyRepository {

@@ -63,12 +63,12 @@ class Settings(context: Context) {
 
     // ---- sync (Phase 2). Host addresses are set on the phone, never in source. ----
 
-    /** server on the home LAN, e.g. <lan-address> */
+    /** The server's address on the home LAN. */
     var lanHost: String
         get() = p.getString("lanHost", "")!!
         set(v) = p.edit().putString("lanHost", v.trim()).apply()
 
-    /** server as reached over WireGuard. Empty = same as lanHost (if the WG server routes the LAN). */
+    /** The server as reached over WireGuard. Empty = same as lanHost (if the WG server routes the LAN). */
     var wgHost: String
         get() = p.getString("wgHost", "")!!
         set(v) = p.edit().putString("wgHost", v.trim()).apply()

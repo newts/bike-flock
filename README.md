@@ -1,11 +1,11 @@
 # bike-flock
 
 An Android app that photographs license plates of cars passing a bicycle, plus the receiving side on a
-home Linux box (**server**) where the photos are archived and, later, read with an ALPR model.
+home Linux server where the photos are archived and, later, read with an ALPR model.
 
 - **Phone:** Ulefone Armor X31 Pro (Android 16, MediaTek MT6835). App id `local.bikeflock`.
 - **Radar (planned):** Garmin Varia eRTL615 over BLE, to fire bursts automatically when a car approaches.
-- **Server:** server. It receives bursts over SFTP, archives them by date, and (planned) reads plates with fast-alpr.
+- **Server:** a home Linux box (Ubuntu-based). It receives bursts over SFTP, archives them by date, and (planned) reads plates with fast-alpr.
 
 The full brief is in [CLAUDE.md](CLAUDE.md). Decisions, measurements and gotchas are in [NOTES.md](NOTES.md).
 
@@ -45,12 +45,12 @@ per-frame exposure, ISO, focus, AF state and sensor timestamps. It has a slot fo
 | `LocationTracker` | Platform GPS |
 | `SshKeys`, `Syncer`, `SyncWorker`, `NetState` | Key generation, SFTP upload, WorkManager scheduling, Wi-Fi/VPN detection |
 | `CameraProbe`, `ProbeActivity`, `TestShots`, `FocusSweep` | Diagnostics: Camera2 capability dump, test shots, focus sweep |
-| `server/` | server setup: `setup-server.sh`, sshd drop-in, archiver script and systemd units |
+| `server/` | Server setup: `setup-server.sh`, sshd drop-in, archiver script and systemd units |
 | `probe/` | Saved camera probe report |
 
 ## Build and install
 
-Requires the Android SDK at `~/Android/Sdk` and JDK 21 (see `~/android-dev/README.md` on server).
+Requires the Android SDK at `~/Android/Sdk` and JDK 21 (see `~/android-dev/README.md` on the build machine).
 
 ```sh
 export ANDROID_HOME=~/Android/Sdk          # if your shell didn't load ~/.profile
@@ -62,14 +62,14 @@ adb logcat | grep bikeflock
 Wireless adb (lost when the phone reboots): with USB attached, `adb -d tcpip 5555`, then
 `adb connect <phone-ip>:5555`.
 
-## server setup (one time)
+## Server setup (one time)
 
 ```sh
 adb pull /sdcard/Android/data/local.bikeflock/files/platecam.pub server/platecam.pub
 sudo bash server/setup-server.sh
 ```
 
-The script is idempotent. It creates:
+Run it from your own account; the archive will be owned by you. The script is idempotent. It creates:
 
 - a locked, SFTP-only, chrooted `platecam` user
 - `/srv/platecam/{incoming,archive}`
@@ -82,11 +82,11 @@ Host addresses and the home SSID are set in the app's Settings screen, not in so
 
 | Phase | State |
 |---|---|
-| 0: Android build env on server | ✅ Done |
+| 0: Android build env (command line, no Android Studio) | ✅ Done |
 | 1: Camera probe, burst capture, slide-to-fire | ✅ Done. Daylight plates readable at ~8–12 m |
 | 2: Sync to server | ✅ LAN sync verified end to end. ⏳ Still to test: burst taken away → auto-upload on return home; sync over WireGuard on cellular |
 | 3: Garmin Varia radar over BLE | ⬜ Not started. Waiting for the Python reference code in `reference/` |
-| 4: Plate reading on server (fast-alpr) | ⬜ Not started |
+| 4: Plate reading on the server (fast-alpr) | ⬜ Not started |
 
 ### Key findings so far
 
@@ -99,7 +99,7 @@ Host addresses and the home SSID are set in the app's Settings screen, not in so
 - **IR illumination can't be used.** The night-vision camera (hidden id 2, monochrome) works, but its
   IR LEDs are switched through sysfs that only a system app can write (SELinux). That would need
   root, so night capture is on hold; daylight first.
-- WireGuard clients reach server at its LAN address, so no separate WG host is needed.
+- WireGuard clients reach the server at its LAN address, so no separate WG host is needed.
 
 ### Next
 

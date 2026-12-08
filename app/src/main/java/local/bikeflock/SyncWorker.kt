@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit
 class SyncWorker(context: Context, params: WorkerParameters) : Worker(context, params) {
     override fun doWork(): Result {
         val st = Syncer.syncNow(applicationContext, inputData.getString("reason") ?: "periodic")
-        // Retry with backoff only if there's work left and server was reachable but something failed.
+        // Retry with backoff only if there's work left and the server was reachable but something failed.
         return if (!st.ok && st.pending > 0 && st.path != null) Result.retry() else Result.success()
     }
 

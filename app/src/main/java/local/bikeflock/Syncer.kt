@@ -12,13 +12,13 @@ import java.net.InetSocketAddress
 import java.net.Socket
 
 /**
- * Uploads complete bursts (folders containing burst.json) to server over SFTP, then deletes them locally.
+ * Uploads complete bursts (folders containing burst.json) to the server over SFTP, then deletes them locally.
  *
  * Remote protocol, inside the chroot:
  *   1. mkdir <remoteDir>/<burst>.part/
  *   2. each file: put as name.part → check size → rename to name   (burst.json last)
  *   3. list <burst>.part/ and compare every size with the local file
- *   4. rename <burst>.part → <burst>      (atomic; the server archiver only touches folders without .part,
+ *   4. rename <burst>.part → <burst>      (atomic; the server's archiver only touches folders without .part,
  *      and may move it away immediately, so nothing is checked after this)
  *   5. delete local, append to uploaded.log
  * The archiver leaves an empty marker <remoteDir>/done/<burst>, so a retry after a crash between 4 and 5

@@ -1,9 +1,11 @@
 #!/bin/bash
-# One-time server setup for bike-flock sync. Run with sudo from the repo:  sudo bash server/setup-server.sh
+# One-time server setup for bike-flock sync. Run with sudo from your own account, in the repo:
+#   sudo bash server/setup-server.sh
+# The archive is owned by the user who ran sudo.
 # Idempotent: safe to re-run (e.g. to install a new phone key).
 set -euo pipefail
 cd "$(dirname "$0")"
-OWNER=${SUDO_USER:?run with sudo}
+OWNER=${SUDO_USER:?run this with sudo from the account that should own the archive}
 
 # 1. sftp-only system user, no password, no shell
 if ! id platecam &>/dev/null; then

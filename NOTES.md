@@ -1,18 +1,18 @@
 # bike-flock notes
 
 Decisions and gotchas, so later sessions don't rediscover them.
-Generic Android-on-server setup lives in `~/android-dev/README.md`.
+Generic Android build-machine setup lives in `~/android-dev/README.md` on the build PC.
+Machine- and network-specific details (hostnames, IPs, SSID, fingerprints) are in `LOCAL.md`, which is gitignored.
 
 ## Facts that differ from CLAUDE.md
-- server runs **an Ubuntu-based distro** (Ubuntu 24.04 base), not Debian. Packages come from Ubuntu noble.
+- The build PC / server runs an Ubuntu-24.04-based distro, not Debian.
 - The phone is an **Armor X31 Pro on Android 16 (API 36)**, not Android 14. targetSdk/compileSdk = 36.
 - App id: **`local.bikeflock`** (project name bike-flock; "PlateCam" in CLAUDE.md is the same app).
-- GitHub: `git@github.com:newts/bike-flock.git` (SSH auth works from server).
+- GitHub: `git@github.com:newts/bike-flock.git` (SSH auth).
 
 ## Network
-- server LAN: `<lan-address>` on <iface>, gateway <lan-address>. Home SSID `<home-ssid>`.
-- server is **not** a WireGuard peer. WG is elsewhere (a 10.x network); still to work out whether
-  the phone on WG can reach <lan-address> directly. (Open question for Phase 2.)
+- The server sits on the home LAN; the home SSID and its address are set in the app (see LOCAL.md).
+- The server is **not** a WireGuard peer; WG runs elsewhere and routes the LAN (see Phase 2).
 
 ## Build environment (Phase 0)
 - JDK 21 (apt), SDK in `~/Android/Sdk`, AGP 9.5.3, Gradle 9.9.3 (wrapper).
@@ -87,8 +87,8 @@ SoC MediaTek MT6835 (Dimensity 6300), camera HAL is HIDL Camera3.
   frames (JPEG orientation follows the device).
 
 ## Wireless adb
-- Phone on `<home-ssid>` = <lan-address> (DHCP; reserve it on the router to keep it). `adb -d tcpip 5555` once over
-  USB, then `adb connect <lan-address>:5555`. Survives unplugging, not a phone reboot.
+- `adb -d tcpip 5555` once over USB, then `adb connect <phone-ip>:5555` (reserve the phone's DHCP address on
+  the router to keep it). Survives unplugging, not a phone reboot.
 
 ## IR illumination (night test 2026-12-06 17:34)
 - IR burst (cam 2, 1/250 s, ISO 6400) came out black (mean luminance ~1/255): **the IR LEDs did not turn on**.
@@ -108,24 +108,25 @@ SoC MediaTek MT6835 (Dimensity 6300), camera HAL is HIDL Camera3.
 - **Gotcha:** `KeyPair.writePrivateKey()` throws UnsupportedOperationException for Ed25519 (PEM format);
   use `writeOpenSSHv1PrivateKey(out, null)`.
 - Phone key: Ed25519, private in `filesDir/ssh/id_ed25519` (app-only), public copied to
-  `/sdcard/Android/data/local.bikeflock/files/platecam.pub`. Fingerprint <fingerprint>.
-- Host key pinned TOFU as a SHA256 fingerprint in prefs, one pin for all addresses. Pinned server ed25519
-  <fingerprint> (verified against /etc/ssh/ssh_host_ed25519_key.pub).
+  `/sdcard/Android/data/local.bikeflock/files/platecam.pub`.
+- Host key pinned TOFU as a SHA256 fingerprint in prefs, one pin for all addresses. Verify the pin against
+  `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the server.
 - Path choice: SSID == home → LAN; VPN up → WG host (empty = LAN host); then try the rest anyway with a 2 s
   TCP test, because the SSID is usually hidden to background work.
-- **WireGuard:** sshd log shows logins from <wg-address>, so WG clients reach server at its LAN IP <lan-address>
-  directly (WG server routes the LAN). wgHost left empty = use LAN address.
+- **WireGuard:** the sshd log shows logins from WG client addresses, so WG clients reach the server at its LAN
+  address directly (the WG server routes the LAN). wgHost left empty = use LAN address.
 - Remote protocol: `incoming/<burst>.part/`, files as `x.part` → size check → rename, burst.json last, list +
   compare sizes, then rename dir to `<burst>` (atomic; triggers the path unit). Archiver moves it to
-  `archive/YYYY/MM/DD/` (owned by the setup user) and leaves `incoming/done/<burst>` so a crash-retry doesn't re-upload.
+  `archive/YYYY/MM/DD/` (owned by the user who ran setup) and leaves `incoming/done/<burst>` so a crash-retry doesn't re-upload.
 - Triggers: NetworkCallback (default network + any Wi-Fi), WorkManager periodic 15 min, after every burst,
   and the Sync button. Uploaded bursts are logged to files/uploaded.log.
-- server side: `server/setup-server.sh` (run with sudo; idempotent). sshd drop-in validated with `sshd -t`;
-  it ends with `Match all` because it is Included at the top of sshd_config. ufw is disabled on server.
+- Server side: `server/setup-server.sh` (run with sudo; idempotent). sshd drop-in validated with `sshd -t`;
+  it ends with `Match all` because it is Included at the top of sshd_config. Check the firewall allows SSH from
+  the LAN and WG subnet.
 - Test trick: adb shell can create folders in /sdcard/Android/data/local.bikeflock/files/bursts/ to fake a burst.
 
 ### Phase 2 verified (2026-12-07)
-- `sudo bash server/setup-server.sh` run; first real sync over LAN (<home-ssid>) uploaded 2 bursts, archived to
+- Setup script run; first real sync over home Wi-Fi uploaded 2 bursts, archived to
   /srv/platecam/archive/YYYY/MM/DD/ owned by the setup user, deleted from phone.
 - Gotcha: sync-now used ExistingWorkPolicy.KEEP, so a failed attempt sitting in retry backoff swallowed later
   network-change kicks. Now REPLACE (Syncer.running guards overlap).

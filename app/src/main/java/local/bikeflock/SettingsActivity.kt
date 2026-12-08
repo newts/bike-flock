@@ -98,8 +98,8 @@ class SettingsActivity : Activity() {
         val del = CheckBox(this).apply { text = "Delete from phone after verified upload"; isChecked = s.deleteAfterUpload }
         form.addView(del); saves += { s.deleteAfterUpload = del.isChecked }
         text("Home Wi-Fi SSID", { s.homeSsid }) { s.homeSsid = it }
-        text("server LAN address", { s.lanHost }) { s.lanHost = it }
-        text("server WireGuard address (empty = same as LAN)", { s.wgHost }) { s.wgHost = it }
+        text("Server LAN address", { s.lanHost }) { s.lanHost = it }
+        text("Server WireGuard address (empty = same as LAN)", { s.wgHost }) { s.wgHost = it }
         num("SSH port", { s.sshPort.toString() }, false) { s.sshPort = it.toInt().coerceIn(1, 65535) }
         text("SSH user", { s.sshUser }) { s.sshUser = it }
         text("Remote folder (inside the chroot)", { s.remoteDir }) { s.remoteDir = it }
