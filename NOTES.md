@@ -133,3 +133,14 @@ SoC MediaTek MT6835 (Dimensity 6300), camera HAL is HIDL Camera3.
 - Daylight burst 20261207-121655-slider: 1/1000 s ISO 449, AF lock (af_state 4) on all frames; plates at ~8-12 m
   readable at full res. Softness is NR, not blur/focus.
 - Non-login shells here lack ANDROID_HOME: `export ANDROID_HOME=~/Android/Sdk` before ./gradlew.
+
+### Background killing (2026-12-10)
+- 11 bursts sat on the phone for 7 h: the app was `stopped=true` (force-stopped), which cancels all WorkManager
+  jobs until the app is opened again. Culprits: MediaTek **DuraSpeed** (com.mediatek.duraspeed, force-stops
+  background apps), the vendor `background_power_saving_enable=1`, and the app being background-restricted
+  (`RUN_ANY_IN_BACKGROUND: ignore`).
+- Fixed over adb: `cmd appops set local.bikeflock RUN_ANY_IN_BACKGROUND allow` and
+  `cmd deviceidle whitelist +local.bikeflock`. DuraSpeed's allow-list must be set on the phone
+  (Settings > DuraSpeed, or `am start -n com.mediatek.duraspeed/.DuraSpeedMainActivity`).
+- App now also kicks a sync on every MainActivity.onResume, so opening the app always uploads.
+- Daylight parking-lot test: 11 repeat bursts, 1/1000 s ISO 250-830, AF locked; all plates readable at full res.

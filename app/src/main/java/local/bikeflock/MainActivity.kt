@@ -151,6 +151,9 @@ class MainActivity : Activity(), CameraController.Listener {
     override fun onResume() {
         super.onResume()
         resumed = true
+        // The phone's DuraSpeed/background saver force-stops the app when idle, which cancels WorkManager
+        // jobs; opening the app is then the only reliable trigger, so always try a sync here.
+        SyncWorker.kick(this, "app opened")
         repeatSwitch.text = "repeat every ${settings.repeatS.toInt()} s"
         val need = listOf(Manifest.permission.CAMERA, Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION)
