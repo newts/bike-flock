@@ -17,3 +17,5 @@ id_*
 server/platecam.pub
 CLAUDE.md
 LOCAL.md
+alpr/.venv/
+__pycache__/

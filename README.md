@@ -27,7 +27,7 @@ The full brief is in [CLAUDE.md](CLAUDE.md). Decisions, measurements and gotchas
  platecam-archive (systemd path + timer) → /srv/platecam/archive/YYYY/MM/DD/<burst>
         │
         ▼
- fast-alpr, per-burst voting → result.json + index*
+ alpr/process.py: fast-alpr, per-burst voting → result.json, plates.jpg, plates.sqlite/csv
 ```
 `*` = not built yet.
 
@@ -46,6 +46,7 @@ per-frame exposure, ISO, focus, AF state and sensor timestamps. It has a slot fo
 | `SshKeys`, `Syncer`, `SyncWorker`, `NetState` | Key generation, SFTP upload, WorkManager scheduling, Wi-Fi/VPN detection |
 | `CameraProbe`, `ProbeActivity`, `TestShots`, `FocusSweep` | Diagnostics: Camera2 capability dump, test shots, focus sweep |
 | `server/` | Server setup: `setup-server.sh`, sshd drop-in, archiver script and systemd units |
+| `alpr/` | Plate reading: `process.py` (fast-alpr + per-burst voting), `requirements.txt` |
 | `probe/` | Saved camera probe report |
 
 ## Build and install
@@ -86,7 +87,7 @@ Host addresses and the home SSID are set in the app's Settings screen, not in so
 | 1: Camera probe, burst capture, slide-to-fire | ✅ Done. Daylight plates readable at ~8–12 m |
 | 2: Sync to server | ✅ LAN sync verified end to end. ⏳ Still to test: burst taken away → auto-upload on return home; sync over WireGuard on cellular |
 | 3: Garmin Varia radar over BLE | ⬜ Not started. Waiting for the Python reference code in `reference/` |
-| 4: Plate reading on the server (fast-alpr) | ⬜ Not started |
+| 4: Plate reading on the server (fast-alpr) | 🟡 `alpr/process.py` works on the first 13 bursts (all real plates read correctly); not automated yet, distance uncalibrated |
 
 ### Key findings so far
 

@@ -144,3 +144,20 @@ SoC MediaTek MT6835 (Dimensity 6300), camera HAL is HIDL Camera3.
   (Settings > DuraSpeed, or `am start -n com.mediatek.duraspeed/.DuraSpeedMainActivity`).
 - App now also kicks a sync on every MainActivity.onResume, so opening the app always uploads.
 - Daylight parking-lot test: 11 repeat bursts, 1/1000 s ISO 250-830, AF locked; all plates readable at full res.
+
+## Phase 4: plate reading (2026-12-11)
+- `alpr/process.py`, venv in `alpr/.venv` (gitignored; `python3 -m venv alpr/.venv && alpr/.venv/bin/pip install -r alpr/requirements.txt`).
+  Run: `alpr/.venv/bin/python alpr/process.py [--force] [--only <burst>]`. Writes `result.json` + `plates.jpg` per
+  burst and `plates.sqlite` / `plates.csv` at the archive root. CPU only (~0.25 s/frame, ~2 s/burst).
+- Detector `yolo-v9-s-608` (t-384 found the same plates on this set but s-608 had higher det conf and found one more
+  background plate); OCR `cct-s-v2-global-model` gives per-character confidences.
+- Frames go to the detector whole (4608 px downscaled to 608): plates >= ~120 px wide in the JPEG are still found.
+  If small/far plates get missed later, try tiling the frame before detection.
+- Voting: reads grouped by text similarity or box position in nearby frames; per-character confidence-weighted vote
+  among reads of the most-supported length. Review flag: confidence < 0.80, seen in 1 frame, or < 60% of reads agree on length.
+- First run on 13 bursts: every real plate read correctly at 0.84-1.00; the dealer "Motor Vehicle Plates" card scored
+  0.06 and was flagged. Distances use an UNCALIBRATED focal length (3398 px at 1x for the 4624 px sensor): calibrate
+  with a plate at a measured distance and set FOCAL_PX_1X_SENSOR / CALIBRATED in process.py.
+- Closing speed from plate-width change is noisy for small or edge-clipped plates; fine for big near ones
+  (walking test gave ~0.85 m/s vs GPS 2.6 km/h).
+- Not automated yet: run by hand, or add a systemd unit running as the archive owner after platecam-archive.
